@@ -1,0 +1,68 @@
+.ai-card {
+  display: flex;
+  border-radius: var(--radius-md);
+  background: var(--color-ai-tint);
+  overflow: hidden;
+  transition: opacity var(--motion-panel) var(--ease-calm);
+}
+
+.ai-card__rail {
+  width: 3px;
+  background: var(--color-coral);
+  flex: none;
+}
+
+.ai-card__body {
+  padding: var(--space-4);
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-card.is-accepted {
+  opacity: 0.7;
+}
+.ai-card.is-accepted .ai-card__rail {
+  background: var(--color-coral-dark);
+}
+.ai-card.is-rejected {
+  opacity: 0.55;
+}
+.ai-card.is-rejected .ai-card__rail {
+  background: var(--color-muted);
+}
+
+.ai-card__status {
+  color: var(--color-coral-dark);
+  font-weight: 500;
+}
+
+.ai-card__link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-coral-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ai-card__ghost {
+  background: none;
+  border: none;
+  padding: 0 var(--space-2);
+  color: var(--color-muted);
+}
+.ai-card__ghost:hover {
+  color: var(--color-ink);
+}
+
+.ai-card__accept {
+  background: var(--color-coral);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 6px var(--space-3);
+  height: 30px;
+}
+.ai-card__accept:hover {
+  background: var(--color-coral-dark);
+}

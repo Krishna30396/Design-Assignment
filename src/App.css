@@ -1,0 +1,59 @@
+/* ============================================================
+   Screen-to-screen transition — replaces the old hard route cut.
+   ============================================================ */
+.stage__screen {
+  width: 100%;
+  height: 100%;
+  transition: opacity 150ms var(--ease-calm), transform 150ms var(--ease-calm);
+}
+.stage__screen--in {
+  opacity: 1;
+  transform: none;
+}
+.stage__screen--out {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* ============================================================
+   Published confirmation
+   ============================================================ */
+.published-screen {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 30%, var(--color-ai-tint) 0%, var(--color-canvas) 62%);
+}
+
+.published-screen__card {
+  width: 460px;
+  text-align: center;
+}
+
+.published-screen__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--color-ai-tint);
+  color: var(--color-coral-dark);
+  padding: 7px var(--space-4) 7px var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.published-screen__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-coral);
+  box-shadow: 0 0 0 3px var(--color-coral-ring);
+}
+
+.published-screen__btn {
+  margin-top: var(--space-7);
+  background: none;
+  border: none;
+  color: var(--color-coral-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

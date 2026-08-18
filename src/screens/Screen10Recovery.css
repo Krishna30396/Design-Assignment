@@ -1,0 +1,7 @@
+.s10__toast-host {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+}

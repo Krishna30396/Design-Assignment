@@ -1,0 +1,83 @@
+.s02 {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  background: var(--color-canvas);
+  padding: 0 var(--space-9);
+}
+
+.s02__left {
+  width: 58%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: var(--space-9);
+}
+
+.s02__heading {
+  margin-top: var(--space-4);
+  max-width: 480px;
+  font-family: var(--font-editorial);
+  font-size: 40px;
+  line-height: 1.12;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+.s02__heading em {
+  font-style: italic;
+  color: var(--color-coral-dark);
+}
+
+.s02__body {
+  margin-top: var(--space-4);
+  max-width: 460px;
+}
+
+.s02__reco {
+  margin-top: var(--space-7);
+  background: var(--color-ai-tint);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  max-width: 480px;
+}
+
+.s02__right {
+  width: 42%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.s02__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-left: 2px solid transparent;
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  box-shadow: var(--elevation-card);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: box-shadow var(--motion-micro) var(--ease-calm), border-color var(--motion-micro) var(--ease-calm),
+    transform var(--motion-micro) var(--ease-calm);
+}
+.s02__card:hover {
+  box-shadow: var(--elevation-hover);
+  border-color: var(--color-peach);
+  border-left-color: var(--color-coral);
+  transform: translateX(2px);
+}
+
+.s02__edit-input {
+  border: none;
+  border-bottom: 1px solid var(--color-coral);
+  background: none;
+  padding: 2px 0;
+  color: var(--color-ink);
+  width: 100%;
+}
+.s02__edit-input:focus {
+  outline: none;
+}

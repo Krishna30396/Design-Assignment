@@ -1,0 +1,38 @@
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: #fff;
+  box-shadow: var(--elevation-hover);
+  min-width: 280px;
+  max-width: 420px;
+}
+
+.toast__msg {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.toast__undo {
+  background: none;
+  border: none;
+  color: var(--color-peach);
+  padding: 0;
+}
+.toast__undo:hover {
+  color: var(--color-coral);
+}
+
+.toast__close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 0 0 var(--space-2);
+}
+.toast__close:hover {
+  color: #fff;
+}

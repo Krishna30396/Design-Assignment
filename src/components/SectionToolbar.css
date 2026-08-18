@@ -1,0 +1,48 @@
+.sec-toolbar {
+  height: 32px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  box-shadow: var(--elevation-hover);
+}
+
+.sec-toolbar__label {
+  color: rgba(255, 255, 255, 0.85);
+  padding: 0 var(--space-2);
+  white-space: nowrap;
+}
+
+.sec-toolbar__divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  margin: 0 2px;
+}
+
+.sec-toolbar__btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--motion-micro) var(--ease-calm), color var(--motion-micro) var(--ease-calm);
+}
+.sec-toolbar__btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.sec-toolbar__btn.is-accent {
+  color: var(--color-peach);
+}
+.sec-toolbar__btn.is-accent:hover {
+  color: var(--color-coral);
+  background: rgba(255, 192, 168, 0.18);
+}

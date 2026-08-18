@@ -1,0 +1,18 @@
+.modal-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal-sheet {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-modal);
+  padding: 28px var(--space-6) var(--space-6);
+  max-height: 80%;
+  overflow: auto;
+}

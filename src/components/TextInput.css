@@ -1,0 +1,61 @@
+.ti {
+  position: relative;
+  width: 100%;
+}
+
+.ti__field {
+  width: 100%;
+  min-height: 46px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  padding: 0 var(--space-4);
+  color: var(--color-ink);
+  transition: border-color var(--motion-micro) var(--ease-calm),
+    box-shadow var(--motion-micro) var(--ease-calm);
+}
+
+.ti__field::placeholder {
+  color: var(--color-muted);
+}
+
+.ti__field--area {
+  min-height: 160px;
+  padding: var(--space-4);
+  resize: vertical;
+  line-height: var(--type-body-large-line);
+  font-size: var(--type-body-large-size);
+}
+
+.ti__field:focus {
+  outline: none;
+  border-color: var(--color-coral);
+  box-shadow: 0 0 0 3px var(--color-peach-ring);
+}
+
+.ti.is-error .ti__field {
+  border-color: #c94a3b;
+}
+
+.ti.is-ai .ti__field {
+  border-color: var(--color-coral);
+  background: var(--color-ai-tint);
+}
+
+.ti__ai-badge {
+  position: absolute;
+  top: -9px;
+  right: var(--space-3);
+  background: var(--color-coral);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 1px var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ti__error {
+  color: #c94a3b;
+  margin-top: var(--space-2);
+}

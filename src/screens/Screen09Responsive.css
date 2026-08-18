@@ -1,0 +1,101 @@
+.s09 {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.s09__switcher {
+  display: inline-flex;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  gap: 2px;
+  margin-bottom: var(--space-6);
+}
+
+.s09__switch-btn {
+  border: none;
+  background: none;
+  padding: 6px var(--space-4);
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+}
+.s09__switch-btn.is-active {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.s09__viewport-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.s09__viewport {
+  position: relative;
+  transition: width var(--motion-panel) var(--ease-calm);
+  border-radius: var(--radius-md);
+  overflow: visible;
+  box-shadow: var(--elevation-card);
+}
+
+.s09__viewport.device-tablet,
+.s09__viewport.device-mobile {
+  border: 8px solid var(--color-ink);
+  border-radius: 24px;
+  max-height: 640px;
+  overflow: auto;
+  position: relative;
+}
+.s09__viewport.device-mobile::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84px;
+  height: 8px;
+  background: var(--color-ink);
+  border-radius: 0 0 10px 10px;
+  z-index: 5;
+}
+
+.s09__issue {
+  position: absolute;
+  top: 40px;
+  right: -12px;
+  transform: translateX(100%);
+}
+.device-mobile .s09__issue {
+  right: 8px;
+  transform: translateX(calc(100% + 12px));
+}
+
+.s09__issue-marker {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-coral);
+  box-shadow: 0 0 0 4px var(--color-coral-ring);
+}
+
+.s09__issue-card {
+  width: 220px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-hover);
+  padding: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.s09__toast-host {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+}

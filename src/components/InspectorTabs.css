@@ -1,0 +1,30 @@
+.insp-tabs {
+  height: 40px;
+  display: flex;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.insp-tabs__tab {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  position: relative;
+  transition: color var(--motion-micro) var(--ease-calm);
+}
+.insp-tabs__tab:hover {
+  color: var(--color-ink);
+}
+.insp-tabs__tab.is-active {
+  color: var(--color-ink);
+}
+.insp-tabs__tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: var(--space-5);
+  right: var(--space-5);
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-coral);
+  border-radius: 2px;
+}

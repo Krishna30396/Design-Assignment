@@ -1,0 +1,153 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--color-peach);
+  color: var(--color-ink);
+}
+
+/* Calm, non-bouncy focus ring used everywhere (spec: never color-only state) */
+:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   STAGE — every screen is authored at exactly 1440 x 900 so the
+   Figma capture lands on the spec'd master frame size. The stage
+   scales to fit the viewport without changing authored geometry.
+   ============================================================ */
+.app-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-sand);
+  overflow: hidden;
+}
+
+.stage-wrap {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-7);
+  overflow: auto;
+}
+
+.stage {
+  width: var(--frame-w);
+  height: var(--frame-h);
+  position: relative;
+  overflow: hidden;
+  background: var(--color-canvas);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-modal);
+  transform-origin: center center;
+  flex: none;
+}
+
+/* Shared helpers ------------------------------------------------- */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+.row {
+  display: flex;
+  align-items: center;
+}
+.spacer {
+  flex: 1;
+}
+
+.divider {
+  height: 1px;
+  background: var(--color-line);
+  border: 0;
+  width: 100%;
+}
+
+/* Motion primitives (spec §19: 150–350ms, no bounce) -------------- */
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.enter {
+  animation: fade-rise var(--motion-panel) var(--ease-calm) both;
+}
+.enter-fade {
+  animation: fade-in var(--motion-panel) var(--ease-calm) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

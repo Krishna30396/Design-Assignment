@@ -1,0 +1,66 @@
+.choice-card {
+  position: relative;
+  min-height: 92px;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  text-align: left;
+  display: block;
+  width: 100%;
+  transition: border-color var(--motion-micro) var(--ease-calm),
+    background var(--motion-micro) var(--ease-calm),
+    box-shadow var(--motion-micro) var(--ease-calm),
+    transform var(--motion-micro) var(--ease-calm);
+}
+
+.choice-card:hover:not(:disabled) {
+  border-color: var(--color-coral);
+  box-shadow: var(--elevation-hover), inset 0 0 0 1px var(--color-coral-ring);
+  transform: translateY(-2px);
+}
+
+.choice-card:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.choice-card.is-selected {
+  background: var(--color-ai-tint);
+  border-color: var(--color-coral);
+  box-shadow: 0 0 0 3px var(--color-coral-ring);
+}
+
+.choice-card.is-recommended {
+  border-color: var(--color-peach);
+}
+
+.choice-card__badge {
+  position: absolute;
+  top: calc(var(--space-4) * -1 / 2 - 2px);
+  right: var(--space-4);
+  background: var(--color-coral);
+  color: #fff;
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-pill);
+}
+
+.choice-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(150deg, var(--color-sand), var(--color-peach) 160%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--color-coral-dark);
+  transition: transform var(--motion-micro) var(--ease-calm);
+}
+.choice-card:hover:not(:disabled) .choice-card__icon {
+  transform: scale(1.06);
+}
+
+.choice-card__check {
+  flex: none;
+}

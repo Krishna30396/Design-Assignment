@@ -1,0 +1,63 @@
+.editor-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-canvas);
+}
+
+.editor-shell__body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.editor-shell__canvas-wrap {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: auto;
+  background: var(--color-sand);
+}
+
+.editor-shell__canvas-pad {
+  padding: var(--canvas-pad);
+  min-height: 100%;
+}
+
+.editor-shell__inspector {
+  width: var(--inspector-w);
+  flex: none;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  transition: width var(--motion-panel) var(--ease-calm);
+  overflow: hidden;
+}
+
+.editor-shell__inspector.is-collapsed {
+  width: 48px;
+}
+
+.inspector-collapse-tab {
+  width: 48px;
+  height: 100%;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--space-4);
+  gap: var(--space-3);
+  background: none;
+  border: none;
+  color: var(--color-muted);
+}
+.inspector-collapse-tab:hover {
+  color: var(--color-coral-dark);
+}
+.inspector-collapse-tab__label {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.08em;
+}

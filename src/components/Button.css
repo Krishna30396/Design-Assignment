@@ -1,0 +1,86 @@
+.btn {
+  height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: 10px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+  transition: background var(--motion-micro) var(--ease-calm),
+    border-color var(--motion-micro) var(--ease-calm),
+    box-shadow var(--motion-micro) var(--ease-calm),
+    transform var(--motion-micro) var(--ease-calm);
+}
+
+.btn--primary {
+  background: linear-gradient(180deg, var(--color-coral), var(--color-coral-dark));
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(217, 87, 58, 0.25), 0 6px 16px rgba(217, 87, 58, 0.18);
+}
+.btn--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--color-coral-dark), var(--color-coral-dark));
+  box-shadow: 0 2px 4px rgba(217, 87, 58, 0.28), 0 10px 22px rgba(217, 87, 58, 0.22);
+}
+.btn--primary:active:not(:disabled) {
+  background: var(--color-coral-dark);
+  transform: scale(0.98);
+  box-shadow: 0 1px 2px rgba(217, 87, 58, 0.25);
+}
+.btn--primary:disabled {
+  background: var(--color-peach);
+  color: rgba(255, 255, 255, 0.85);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn--secondary {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-line);
+}
+.btn--secondary:hover:not(:disabled) {
+  border-color: var(--color-coral);
+  color: var(--color-coral-dark);
+  box-shadow: var(--elevation-card);
+}
+.btn--secondary:active:not(:disabled) {
+  background: var(--color-sand);
+  transform: scale(0.98);
+}
+.btn--secondary:disabled {
+  color: var(--color-muted);
+  border-color: var(--color-line);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn__icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+}
+
+.btn__spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: btn-spin 0.7s linear infinite;
+}
+.btn--secondary .btn__spinner {
+  border-color: var(--color-line);
+  border-top-color: var(--color-coral);
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.btn.is-loading .btn__label {
+  opacity: 0.85;
+}

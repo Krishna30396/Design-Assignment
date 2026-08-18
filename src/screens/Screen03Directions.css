@@ -1,0 +1,185 @@
+.s03 {
+  width: 100%;
+  height: 100%;
+  background: var(--color-canvas);
+  padding: var(--space-8) var(--space-9);
+  position: relative;
+}
+
+.s03__row {
+  display: flex;
+  gap: 18px;
+  margin-top: var(--space-8);
+}
+
+.s03__card {
+  flex: 1;
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--motion-micro) var(--ease-calm),
+    box-shadow var(--motion-micro) var(--ease-calm), border-color var(--motion-micro) var(--ease-calm);
+}
+.s03__card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--elevation-hover);
+}
+.s03__card.is-selected {
+  border-color: var(--color-coral);
+  box-shadow: 0 0 0 3px var(--color-coral-ring), var(--elevation-hover);
+}
+.s03__card.is-recommended {
+  border-color: var(--color-peach);
+}
+
+.s03__badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  background: var(--color-coral);
+  color: #fff;
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-pill);
+  z-index: 2;
+}
+
+.s03__thumb {
+  height: 200px;
+  padding: var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Abstract layout wireframes — one composition per direction */
+.s03__wire {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.s03__wire--editorial {
+  justify-content: flex-start;
+}
+.s03__wire--grid {
+  justify-content: flex-start;
+}
+.s03__wire--story {
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.s03__wire-bar {
+  height: 8px;
+  border-radius: 4px;
+}
+.s03__wire-line {
+  height: 8px;
+  border-radius: 4px;
+}
+.s03__wire-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+.s03__wire-hero {
+  flex: 1;
+  border-radius: 6px;
+  min-height: 60px;
+}
+.s03__wire-hero--round {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.s03__wire-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.s03__wire-tile {
+  border-radius: 6px;
+}
+
+.s03__card-body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.s03__preview-link {
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 0;
+}
+.s03__preview-link:hover {
+  color: var(--color-ink);
+}
+
+.s03__use {
+  color: var(--color-coral-dark);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.s03__use:hover {
+  text-decoration: underline;
+}
+
+.s03__skeleton {
+  flex: 1;
+  height: 330px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--color-sand) 25%, var(--color-line) 37%, var(--color-sand) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.s03__bottom {
+  margin-top: var(--space-7);
+  gap: var(--space-5);
+}
+.s03__util {
+  background: none;
+  border: none;
+  color: var(--color-muted);
+}
+.s03__util:hover {
+  color: var(--color-ink);
+}
+
+.s03__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s03__overlay-card {
+  width: 560px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-modal);
+  overflow: hidden;
+}
