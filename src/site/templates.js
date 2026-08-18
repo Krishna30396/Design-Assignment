@@ -138,4 +138,67 @@ export const templateB = {
   ],
 };
 
-export const templates = { templateA, templateB };
+export const templateC = {
+  id: "templateC",
+  name: "Atelier Journal — Editorial Publication",
+  brand: {
+    bg: "#111827",
+    surface: "#1f2937",
+    ink: "#f9fafb",
+    muted: "#9ca3af",
+    accent: "#f06a4a",
+    accentSoft: "#374151",
+    font: "'Instrument Serif', Georgia, serif",
+    fontUi: "'Inter', sans-serif",
+  },
+  sections: [
+    {
+      id: "hero",
+      kind: "hero-narrative",
+      label: "Editorial Cover Story",
+      eyebrow: "ISSUE NO. 08 — AUTUMN 2026",
+      title: "The Art of Slow Craftsmanship & Considered Living.",
+      body: "An exploration into traditional ateliers, sustainable design philosophies, and architectural restoration across Europe.",
+      cta: "Read Cover Story",
+      bgImage: "https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1200&auto=format&fit=crop",
+    },
+    {
+      id: "featured-articles",
+      kind: "editorial",
+      label: "Featured Stories",
+      title: "Curated Journal Features",
+      items: [
+        { title: "Architecture Today: Restoring 18th Century Lofts", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=500&auto=format&fit=crop" },
+        { title: "Sustainable Sourcing & Raw Organic Fabrics", image: "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?q=80&w=500&auto=format&fit=crop" },
+        { title: "Inside Lisbon's Hand-Carved Ceramic Studios", image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=500&auto=format&fit=crop" },
+      ],
+    },
+    {
+      id: "story",
+      kind: "story",
+      label: "Manifesto",
+      eyebrow: "OUR PHILOSOPHY",
+      title: "Substance over trend. Quality that outlasts time.",
+      body: "We document the stories of artisans and creators who prioritize longevity, integrity, and quiet elegance.",
+      image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=800&auto=format&fit=crop",
+    },
+    {
+      id: "proof",
+      kind: "proof",
+      label: "Critical Acclaim",
+      quote: "“The definitive journal for contemporary design and architectural thought.”",
+      author: "Architectural Digest & Monocle",
+    },
+    {
+      id: "newsletter",
+      kind: "newsletter",
+      label: "Subscription",
+      title: "Subscribe to the Print & Digital Journal",
+      body: "Receive weekly essays, studio visits, and exclusive print monograph releases.",
+      cta: "Join 60,000+ Subscribers",
+    },
+    { id: "footer", kind: "footer", label: "Footer", columns: ["Journal", "Archive", "Stockists", "About", "Privacy"] },
+  ],
+};
+
+export const templates = { templateA, templateB, templateC };

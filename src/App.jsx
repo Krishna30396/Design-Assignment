@@ -7,26 +7,24 @@ import Screen04Generating from "./screens/Screen04Generating.jsx";
 import Screen05FirstDraft from "./screens/Screen05FirstDraft.jsx";
 import Screen06Editor from "./screens/Screen06Editor.jsx";
 import Screen09Responsive from "./screens/Screen09Responsive.jsx";
-import { templateA } from "./site/templates.js";
+import { templates } from "./site/templates.js";
 import "./App.css";
-
-const template = templateA;
-const brandName = template.name.split(" — ")[0];
 
 export default function App() {
   const { wrapRef, scale } = useStageScale();
   const [route, setRoute] = useState("intro");
   const [phase, setPhase] = useState("in"); // "in" | "out"
+  const [templateKey, setTemplateKey] = useState("templateA");
   const pendingRoute = useRef(null);
   const swapTimer = useRef(null);
+
+  const template = templates[templateKey] || templates.templateA;
+  const brandName = template.name.split(" — ")[0];
 
   const goto = (next) => {
     if (next === route) return;
     pendingRoute.current = next;
     setPhase("out");
-    // Timer-driven rather than onTransitionEnd-driven: reduced-motion
-    // environments collapse the CSS transition duration to ~0, which can
-    // suppress the transitionend event entirely and strand navigation.
     clearTimeout(swapTimer.current);
     swapTimer.current = setTimeout(() => {
       setRoute(pendingRoute.current);
@@ -52,7 +50,16 @@ export default function App() {
             )}
 
             {route === "directions" && (
-              <Screen03Directions onUseDirection={() => goto("generating")} />
+              <Screen03Directions
+                onUseDirection={(d) => {
+                  if (d && d.key) {
+                    if (d.key === "editorial") setTemplateKey("templateC");
+                    else if (d.key === "warm") setTemplateKey("templateB");
+                    else setTemplateKey("templateA");
+                  }
+                  goto("generating");
+                }}
+              />
             )}
 
             {route === "generating" && (
