@@ -7,21 +7,21 @@
    ============================================================ */
 
 :root {
-  /* --- Color / Warm ------------------------------------------------ */
-  --color-canvas: #fff7f0; /* Warm base — app bg, onboarding bg */
+  /* --- Color / Clean Neutral --------------------------------------- */
+  --color-canvas: #ffffff; /* Clean white canvas */
   --color-surface: #ffffff; /* Cards, panels, inspector, modals */
-  --color-ink: #20252b; /* Headings, body, icons */
-  --color-muted: #6f756f; /* Helper text, metadata, labels */
-  --color-coral: #f06a4a; /* Action + AI cue */
-  --color-coral-dark: #d9573a; /* Pressed / strong action */
-  --color-peach: #ffc0a8; /* Expressive secondary accent */
-  --color-ai-tint: #fff0e8; /* AI surfaces, proposed-change areas */
-  --color-sand: #f3dfcf; /* Warm structure, subtle separators */
-  --color-line: #e4d9d0; /* Input borders, card dividers */
+  --color-ink: #0f172a; /* Headings, body, icons */
+  --color-muted: #64748b; /* Helper text, metadata, labels */
+  --color-coral: #3b82f6; /* Action + AI cue (modern indigo blue) */
+  --color-coral-dark: #2563eb; /* Pressed / strong action */
+  --color-peach: #e0e7ff; /* Expressive secondary accent */
+  --color-ai-tint: #f8fafc; /* AI surfaces, proposed-change areas */
+  --color-sand: #f1f5f9; /* Warm structure, subtle separators */
+  --color-line: #e2e8f0; /* Input borders, card dividers */
 
   /* Derived — kept here so screens never invent one-offs */
-  --color-coral-ring: rgba(240, 106, 74, 0.18);
-  --color-peach-ring: rgba(255, 192, 168, 0.55);
+  --color-coral-ring: rgba(59, 130, 246, 0.18);
+  --color-peach-ring: rgba(224, 231, 255, 0.55);
   --color-scrim: rgba(32, 37, 43, 0.14); /* modal dim: spec says 12–16% */
   --color-ink-08: rgba(32, 37, 43, 0.08);
   --color-ink-04: rgba(32, 37, 43, 0.04);

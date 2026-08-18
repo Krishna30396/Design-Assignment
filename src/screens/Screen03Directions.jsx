@@ -7,23 +7,26 @@ const DIRECTIONS = [
     key: "editorial",
     title: "Editorial",
     desc: "Immersive imagery, narrative storytelling, sophisticated typography.",
-    tint: "#efe6dd",
+    tint: "#f8fafc",
     layout: "editorial",
+    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=600&auto=format&fit=crop",
   },
   {
     key: "product",
     title: "Product-first",
     desc: "Structured grid, faster product discovery, optimized purchase path.",
-    tint: "#e7ece7",
+    tint: "#f1f5f9",
     recommended: true,
     layout: "grid",
+    image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=600&auto=format&fit=crop",
   },
   {
     key: "warm",
     title: "Warm & Handcrafted",
     desc: "Rich textures, human storytelling, approachable warmth.",
-    tint: "#f6e3d6",
+    tint: "#fef3c7",
     layout: "story",
+    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=600&auto=format&fit=crop",
   },
 ];
 
@@ -67,7 +70,7 @@ export default function Screen03Directions({ onUseDirection }) {
               >
                 {d.recommended && <span className="s03__badge t-label">Recommended</span>}
                 <div className="s03__thumb" style={{ background: d.tint }}>
-                  <ThumbLayout layout={d.layout} />
+                  <ThumbLayout direction={d} />
                 </div>
                 <div className="s03__card-body">
                   <span className="t-body c-ink" style={{ fontWeight: 500 }}>
@@ -119,7 +122,7 @@ export default function Screen03Directions({ onUseDirection }) {
         <div className="s03__overlay enter-fade" onClick={() => setPreview(null)}>
           <div className="s03__overlay-card enter" onClick={(e) => e.stopPropagation()}>
             <div className="s03__thumb" style={{ background: preview.tint, height: 320 }}>
-              <ThumbLayout layout={preview.layout} large />
+              <ThumbLayout direction={preview} large />
             </div>
             <div style={{ padding: "var(--space-6)" }}>
               <h3 className="t-h2 c-ink">{preview.title}</h3>
@@ -148,42 +151,30 @@ export default function Screen03Directions({ onUseDirection }) {
   );
 }
 
-/** Abstract layout-wireframe preview so each direction reads as a distinct
- * composition rather than an interchangeable placeholder. */
-function ThumbLayout({ layout, large = false }) {
-  const ink = "rgba(32, 37, 43, 0.18)";
-  const inkSoft = "rgba(32, 37, 43, 0.09)";
-  const surface = "rgba(255, 255, 255, 0.75)";
-
-  if (layout === "editorial") {
-    return (
-      <div className="s03__wire s03__wire--editorial">
-        <div className="s03__wire-bar" style={{ width: "38%", background: ink }} />
-        <div className="s03__wire-hero" style={{ background: surface }} />
-        <div className="s03__wire-row">
-          <div className="s03__wire-line" style={{ width: "70%", background: ink }} />
-          <div className="s03__wire-line" style={{ width: "45%", background: inkSoft }} />
-        </div>
-      </div>
-    );
-  }
-  if (layout === "grid") {
-    return (
-      <div className="s03__wire s03__wire--grid">
-        <div className="s03__wire-bar" style={{ width: "30%", background: ink }} />
-        <div className="s03__wire-grid">
-          {[0, 1, 2, large ? 3 : null].filter((v) => v !== null).map((i) => (
-            <div className="s03__wire-tile" key={i} style={{ background: surface }} />
-          ))}
-        </div>
-      </div>
-    );
-  }
+function ThumbLayout({ direction, large = false }) {
+  if (!direction) return null;
   return (
-    <div className="s03__wire s03__wire--story">
-      <div className="s03__wire-line" style={{ width: "55%", margin: "0 auto", background: ink }} />
-      <div className="s03__wire-hero s03__wire-hero--round" style={{ background: surface }} />
-      <div className="s03__wire-line" style={{ width: "40%", margin: "0 auto", background: inkSoft }} />
+    <div style={{ width: "100%", height: "100%", position: "relative", overflow: "hidden", borderRadius: 4 }}>
+      <img
+        src={direction.image}
+        alt={direction.title}
+        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "linear-gradient(to top, rgba(15,23,42,0.6) 0%, transparent 60%)",
+          display: "flex",
+          alignItems: "flex-end",
+          padding: 12,
+          color: "#ffffff",
+          fontWeight: 600,
+          fontSize: large ? 16 : 12,
+        }}
+      >
+        {direction.title}
+      </div>
     </div>
   );
 }

@@ -8,10 +8,13 @@ export default function WebsiteSection({ def }) {
     case "hero":
     case "hero-narrative":
       return (
-        <div className={`sitesec sitesec--${def.kind}`}>
-          {def.eyebrow && <span className="sitesec__eyebrow">{def.eyebrow}</span>}
-          <h2 className="sitesec__title">{def.title}</h2>
-          <p className="sitesec__body">{def.body}</p>
+        <div
+          className={`sitesec sitesec--${def.kind}`}
+          style={def.bgImage ? { backgroundImage: `linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url(${def.bgImage})`, backgroundSize: 'cover', backgroundPosition: 'center', color: '#ffffff' } : {}}
+        >
+          {def.eyebrow && <span className="sitesec__eyebrow" style={def.bgImage ? { color: 'rgba(255,255,255,0.9)' } : {}}>{def.eyebrow}</span>}
+          <h2 className="sitesec__title" style={def.bgImage ? { color: '#ffffff' } : {}}>{def.title}</h2>
+          <p className="sitesec__body" style={def.bgImage ? { color: 'rgba(255,255,255,0.85)' } : {}}>{def.body}</p>
           {def.cta && <span className="sitesec__cta">{def.cta}</span>}
         </div>
       );
@@ -35,7 +38,11 @@ export default function WebsiteSection({ def }) {
           <div className="sitesec__row">
             {(def.items || Array.from({ length: def.count || 4 })).map((it, i) => (
               <div className="sitesec__card" key={i}>
-                <div className="sitesec__card-img" />
+                <div className="sitesec__card-img">
+                  {it?.image ? (
+                    <img src={it.image} alt={it.name || "Product"} className="sitesec__img" />
+                  ) : null}
+                </div>
                 <div className="sitesec__card-name">{it?.name || `Product ${i + 1}`}</div>
                 {it?.price && <div className="sitesec__card-price">{it.price}</div>}
               </div>
@@ -51,6 +58,11 @@ export default function WebsiteSection({ def }) {
           {def.eyebrow && <span className="sitesec__eyebrow">{def.eyebrow}</span>}
           <h3 className="sitesec__title">{def.title}</h3>
           <p className="sitesec__body">{def.body}</p>
+          {def.image && (
+            <div className="sitesec__media" style={{ marginTop: 24 }}>
+              <img src={def.image} alt={def.title} className="sitesec__media-img" />
+            </div>
+          )}
         </div>
       );
 
@@ -70,11 +82,16 @@ export default function WebsiteSection({ def }) {
             {def.title}
           </h3>
           <div className="sitesec__list">
-            {def.items.map((i) => (
-              <div className="sitesec__list-item" key={i}>
-                {i}
-              </div>
-            ))}
+            {def.items.map((item, idx) => {
+              const title = typeof item === "string" ? item : item.title;
+              const img = typeof item === "object" ? item.image : null;
+              return (
+                <div className="sitesec__list-item" key={idx}>
+                  {img && <img src={img} alt={title} className="sitesec__editorial-img" />}
+                  <div>{title}</div>
+                </div>
+              );
+            })}
           </div>
         </div>
       );
@@ -103,12 +120,20 @@ export default function WebsiteSection({ def }) {
             {def.title}
           </h3>
           <div className="sitesec__row">
-            {def.items.map((p) => (
-              <div className="sitesec__card" key={p}>
-                <div className="sitesec__card-img" />
-                <div className="sitesec__card-name">{p}</div>
-              </div>
-            ))}
+            {def.items.map((p, idx) => {
+              const name = typeof p === "string" ? p : p.name;
+              const desc = typeof p === "object" ? p.desc : null;
+              const img = typeof p === "object" ? p.image : null;
+              return (
+                <div className="sitesec__card" key={idx}>
+                  <div className="sitesec__card-img">
+                    {img ? <img src={img} alt={name} className="sitesec__img" /> : null}
+                  </div>
+                  <div className="sitesec__card-name">{name}</div>
+                  {desc && <div className="sitesec__card-price">{desc}</div>}
+                </div>
+              );
+            })}
           </div>
         </div>
       );

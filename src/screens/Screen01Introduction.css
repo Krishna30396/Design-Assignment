@@ -5,7 +5,7 @@
   justify-content: center;
   align-items: center;
   padding: var(--space-9) 0;
-  background: radial-gradient(ellipse 900px 480px at 50% 0%, var(--color-ai-tint) 0%, var(--color-canvas) 65%);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
 }
 
 .s01__col {
