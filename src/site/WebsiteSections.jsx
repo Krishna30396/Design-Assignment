@@ -436,6 +436,7 @@ export default function WebsiteSection({ def, interactive = false, onEditField }
 function NavSticky({ def }) {
   const [scrolled, setScrolled] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -444,6 +445,9 @@ function NavSticky({ def }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // The full link row hides below the tablet breakpoint (sections.css) —
+  // this button takes its place in the same flex slot so the header never
+  // just goes empty/broken, and opens the same links as a dropdown instead.
   return (
     <div className="sitesec sitesec--nav-sticky-wrap">
       {!dismissed && def.announcement && (
@@ -463,6 +467,15 @@ function NavSticky({ def }) {
             </span>
           ))}
         </div>
+        <button
+          type="button"
+          className="nav-sticky__menu-btn"
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <CloseIcon /> : <MenuIcon />}
+        </button>
         <div className="nav-sticky__icons">
           <span className="nav-sticky__icon"><SearchIcon /></span>
           <span className="nav-sticky__icon"><UserIcon /></span>
@@ -472,6 +485,15 @@ function NavSticky({ def }) {
           </span>
         </div>
       </nav>
+      {mobileOpen && (
+        <div className="nav-sticky__mobile-menu">
+          {def.links.map((l) => (
+            <span className="nav-sticky__mobile-link" key={l} onClick={() => setMobileOpen(false)}>
+              {l}
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -534,6 +556,25 @@ function CartIcon() {
       <circle cx="9" cy="21" r="1" />
       <circle cx="19" cy="21" r="1" />
       <path d="M2 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 7H6" />
+    </svg>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      <line x1="3" y1="7" x2="21" y2="7" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="17" x2="21" y2="17" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      <line x1="5" y1="5" x2="19" y2="19" />
+      <line x1="19" y1="5" x2="5" y2="19" />
     </svg>
   );
 }

@@ -7,6 +7,7 @@ import Screen04Generating from "./screens/Screen04Generating.jsx";
 import Screen05FirstDraft from "./screens/Screen05FirstDraft.jsx";
 import Screen06Editor from "./screens/Screen06Editor.jsx";
 import Screen09Responsive from "./screens/Screen09Responsive.jsx";
+import WebsitePreview from "./site/WebsitePreview.jsx";
 import { templates } from "./site/templates.js";
 import "./App.css";
 
@@ -16,6 +17,10 @@ export default function App() {
   const [phase, setPhase] = useState("in"); // "in" | "out"
   const [templateKey, setTemplateKey] = useState("templateA");
   const [history, setHistory] = useState([]);
+  // The live, edited section content at the moment Publish was clicked —
+  // Screen06Editor keeps its own working `sections` state, so without this
+  // the published view would fall back to the unedited template.
+  const [publishedSections, setPublishedSections] = useState(null);
   const pendingRoute = useRef(null);
   const swapTimer = useRef(null);
 
@@ -35,6 +40,11 @@ export default function App() {
     }, 150);
   };
 
+  const handlePublish = (liveSections) => {
+    if (liveSections) setPublishedSections(liveSections);
+    goto("published");
+  };
+
   const goBack = () => {
     if (history.length === 0) return;
     const prevRoute = history[history.length - 1];
@@ -49,6 +59,19 @@ export default function App() {
       setPhase("in");
     }, 150);
   };
+
+  if (route === "published") {
+    return (
+      <PublishedScreen
+        template={{ ...template, sections: publishedSections || template.sections }}
+        brand={brandName}
+        onBack={() => {
+          setPublishedSections(null);
+          goto("editor");
+        }}
+      />
+    );
+  }
 
   return (
     <div className="app-root">
@@ -116,7 +139,7 @@ export default function App() {
                 brandName={brandName}
                 onContinueToEditor={() => goto("editor")}
                 onGoResponsive={() => goto("responsive")}
-                onPublish={() => goto("published")}
+                onPublish={() => handlePublish()}
               />
             )}
 
@@ -125,7 +148,7 @@ export default function App() {
                 template={template}
                 brandName={brandName}
                 onGoResponsive={() => goto("responsive")}
-                onPublish={() => goto("published")}
+                onPublish={handlePublish}
               />
             )}
 
@@ -134,12 +157,8 @@ export default function App() {
                 template={template}
                 brandName={brandName}
                 onBackToEditor={() => goto("editor")}
-                onPublish={() => goto("published")}
+                onPublish={() => handlePublish()}
               />
-            )}
-
-            {route === "published" && (
-              <PublishedScreen onBack={() => goto("editor")} brand={brandName} />
             )}
           </div>
         </div>
@@ -148,25 +167,26 @@ export default function App() {
   );
 }
 
-function PublishedScreen({ onBack, brand }) {
+// The published view intentionally renders OUTSIDE the app's fixed
+// 1440x900 stage (see .stage / .stage-wrap in base.css, both
+// overflow:hidden and locked to 100vh) — that frame is sized for the
+// editor chrome, not for an actual website, which is taller than one
+// viewport once you count hero + content + footer. This is a normal,
+// full-height, scrollable page, exactly like a visitor would see it live.
+function PublishedScreen({ template, brand, onBack }) {
   return (
-    <div className="published-screen">
-      <div className="published-screen__card enter">
-        <span className="published-screen__badge">
+    <div className="published-site">
+      <div className="published-site__bar">
+        <span className="published-site__badge">
           <span className="published-screen__dot" />
-          <span className="t-label">Live</span>
+          Live
         </span>
-        <h1 className="t-h1 c-ink" style={{ marginTop: "var(--space-4)" }}>
-          {brand} is published.
-        </h1>
-        <p className="t-body c-muted" style={{ marginTop: "var(--space-3)" }}>
-          Your site is live. You can keep refining it — every change still goes through the same
-          review and undo flow.
-        </p>
-        <button className="published-screen__btn t-button" onClick={onBack}>
+        <span className="published-site__name">{brand} is published</span>
+        <button type="button" className="published-site__back" onClick={onBack}>
           ← Back to editor
         </button>
       </div>
+      <WebsitePreview template={template} interactive={false} />
     </div>
   );
 }

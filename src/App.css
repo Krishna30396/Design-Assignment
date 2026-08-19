@@ -16,29 +16,40 @@
 }
 
 /* ============================================================
-   Published confirmation
+   Published site — a real, full-height, normally-scrollable page
+   (not the fixed 1440x900 editor stage), so the whole site reads the
+   way a visitor would actually see it live.
    ============================================================ */
-.published-screen {
+.published-site {
+  min-height: 100vh;
   width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at 50% 30%, var(--color-ai-tint) 0%, var(--color-canvas) 62%);
+  overflow-y: auto;
 }
 
-.published-screen__card {
-  width: 460px;
-  text-align: center;
+.published-site__bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px var(--space-5);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
 }
 
-.published-screen__badge {
+.published-site__badge {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   background: var(--color-ai-tint);
   color: var(--color-coral-dark);
-  padding: 7px var(--space-4) 7px var(--space-3);
+  padding: 4px var(--space-3) 4px var(--space-2);
   border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .published-screen__dot {
@@ -49,13 +60,27 @@
   box-shadow: 0 0 0 3px var(--color-coral-ring);
 }
 
-.published-screen__btn {
-  margin-top: var(--space-7);
+.published-site__name {
+  font-size: 13px;
+  color: var(--color-muted);
+  flex: 1;
+}
+
+.published-site__back {
   background: none;
   border: none;
   color: var(--color-coral-dark);
+  font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Full-bleed, not the rounded editor-canvas card — this is meant to read
+   as an actual live page, not a preview thumbnail. */
+.published-site .site-preview {
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* Hide scrollbars across text areas and scrollable elements */

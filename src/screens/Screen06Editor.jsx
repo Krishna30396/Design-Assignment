@@ -394,7 +394,7 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
           </div>
         }
         onPreview={onGoResponsive}
-        onPublish={onPublish}
+        onPublish={() => onPublish && onPublish(sections)}
         onUndo={() => setToast("Undo")}
         onRedo={() => setToast("Redo")}
         zoom={zoom}

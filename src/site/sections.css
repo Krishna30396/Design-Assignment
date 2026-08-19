@@ -428,6 +428,50 @@
   position: relative;
   cursor: pointer;
 }
+/* Mobile menu button + dropdown — hidden on desktop, swapped in for
+   .nav-sticky__links at the same breakpoint that hides them (see the
+   tablet/mobile media queries below), so the header never just goes empty. */
+.nav-sticky__menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  color: var(--brand-ink);
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-sticky__mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 39;
+  display: flex;
+  flex-direction: column;
+  background: var(--brand-surface);
+  border-bottom: 1px solid var(--brand-border);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  padding: 4px 24px 12px;
+}
+
+.nav-sticky__mobile-link {
+  padding: 14px 0;
+  font-family: var(--brand-font-ui);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+  border-bottom: 1px solid var(--brand-border);
+  cursor: pointer;
+}
+.nav-sticky__mobile-link:last-child {
+  border-bottom: none;
+}
+
 .nav-sticky__cart-badge {
   position: absolute;
   top: -6px;
@@ -1117,10 +1161,28 @@
   .nav-sticky__links {
     display: none;
   }
+  .nav-sticky__menu-btn {
+    display: flex;
+  }
+  .sitesec--nav-strip {
+    padding: 14px 32px;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
 }
 
 /* Responsive — mobile */
 @media (max-width: 767px) {
+  .nav-sticky {
+    padding: 0 20px;
+  }
+  .nav-sticky__mobile-menu {
+    padding: 4px 20px 12px;
+  }
+  .sitesec--nav-strip {
+    padding: 12px 20px;
+    gap: 10px 16px;
+  }
   .hero-kb__title {
     font-size: 36px;
   }
