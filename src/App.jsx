@@ -97,9 +97,9 @@ export default function App() {
               <Screen03Directions
                 onUseDirection={(d) => {
                   if (d && d.key) {
-                    if (d.key === "editorial") setTemplateKey("templateC");
+                    if (d.key === "editorial") setTemplateKey("templateA");
                     else if (d.key === "warm") setTemplateKey("templateB");
-                    else setTemplateKey("templateA");
+                    else setTemplateKey("templateC");
                   }
                   goto("generating");
                 }}

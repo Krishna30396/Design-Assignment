@@ -161,6 +161,10 @@ export default function Screen05FirstDraft({ template, brandName, onContinueToEd
         }}
         activeTool={activeTool}
         onToolChange={handleToolChange}
+        zoom={zoom}
+        onZoomChange={setZoom}
+        onUndo={() => setToast("Undo")}
+        onRedo={() => setToast("Redo")}
       />
     </>
   );

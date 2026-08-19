@@ -1,9 +1,18 @@
 import { useState } from "react";
 import "./FigmaManualInspector.css";
 
+const CONTENT_FIELDS = [
+  { key: "eyebrow", label: "Eyebrow" },
+  { key: "title", label: "Title" },
+  { key: "body", label: "Body", multiline: true },
+  { key: "quote", label: "Quote", multiline: true },
+  { key: "author", label: "Author" },
+];
+
 export default function FigmaManualInspector({
   selectedSection,
   onUpdateSection,
+  onEditField,
 }) {
   const [activeTab, setActiveTab] = useState("design"); // design | prototype | inspect
   const [fields, setFields] = useState({
@@ -79,6 +88,33 @@ export default function FigmaManualInspector({
       </div>
 
       <div className="figma-insp__scroll">
+        {/* Content — real, live-bound copy for the selected section. Same
+            state as double-click-to-edit on the canvas, so editing here
+            or there stays in sync. */}
+        {selectedSection && onEditField && (
+          <div className="figma-insp__group">
+            <span className="figma-insp__label">Content</span>
+            {CONTENT_FIELDS.filter(({ key }) => selectedSection[key] !== undefined).map(({ key, label, multiline }) => (
+              <div className="figma-insp__input-box" key={key} style={{ alignItems: multiline ? "flex-start" : "center", marginTop: 8 }}>
+                <span className="figma-insp__tag">{label}</span>
+                {multiline ? (
+                  <textarea
+                    className="figma-insp__input figma-insp__textarea"
+                    value={selectedSection[key]}
+                    onChange={(e) => onEditField(key, e.target.value)}
+                  />
+                ) : (
+                  <input
+                    className="figma-insp__input"
+                    value={selectedSection[key]}
+                    onChange={(e) => onEditField(key, e.target.value)}
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Section 1: Alignment */}
         <div className="figma-insp__group">
           <div className="figma-insp__align-bar">

@@ -17,6 +17,7 @@ export default function WebsitePreview({
   onAI,
   onDuplicate,
   onDelete,
+  onEditField,
   scrollToId,
   scale = 1,
   interactive = true,
@@ -42,6 +43,17 @@ export default function WebsitePreview({
         "--brand-accentSoft": template.brand.accentSoft,
         "--brand-font": template.brand.font,
         "--brand-font-ui": template.brand.fontUi,
+        // Richer optional token set (fashion/editorial templates) — falls
+        // back to the core tokens above so templates that don't define
+        // them still render correctly.
+        "--brand-bg-secondary": template.brand.bgSecondary || template.brand.accentSoft,
+        "--brand-bg-dark": template.brand.bgDark || template.brand.ink,
+        "--brand-text-inverse": template.brand.textInverse || template.brand.surface,
+        "--brand-text-muted": template.brand.textMuted || template.brand.muted,
+        "--brand-accent-hover": template.brand.accentHover || template.brand.accent,
+        "--brand-sale": template.brand.sale || template.brand.accent,
+        "--brand-success": template.brand.success || template.brand.accent,
+        "--brand-border": template.brand.border || template.brand.accentSoft,
         transform: scale !== 1 ? `scale(${scale})` : undefined,
         transformOrigin: "top center",
       }}
@@ -68,7 +80,11 @@ export default function WebsitePreview({
                 />
               </div>
             )}
-            <WebsiteSection def={def} />
+            <WebsiteSection
+              def={def}
+              interactive={interactive}
+              onEditField={onEditField ? (field, value) => onEditField(def.id, field, value) : undefined}
+            />
           </div>
         );
       })}

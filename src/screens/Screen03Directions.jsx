@@ -1,21 +1,7 @@
 import { useState } from "react";
-import TopBar from "../components/shell/TopBar.jsx";
 import "./Screen03Directions.css";
 
 const DIRECTIONS = [
-  {
-    key: "editorial",
-    title: "Editorial",
-    desc: "Immersive imagery paired with narrative typography. Crafted for brands where visual impact is paramount.",
-    recommended: true,
-    layout: "editorial",
-    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=600&auto=format&fit=crop",
-    features: [
-      "Large, editorial photography",
-      "Narrative scrolling story",
-      "Artisanal typography"
-    ]
-  },
   {
     key: "product",
     title: "Product-First",
@@ -27,6 +13,19 @@ const DIRECTIONS = [
       "Structured product grids",
       "High utility & conversion",
       "Prominent search & filters"
+    ]
+  },
+  {
+    key: "editorial",
+    title: "Editorial",
+    desc: "Immersive imagery paired with narrative typography. Crafted for brands where visual impact is paramount.",
+    recommended: true,
+    layout: "editorial",
+    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=600&auto=format&fit=crop",
+    features: [
+      "Large, editorial photography",
+      "Narrative scrolling story",
+      "Artisanal typography"
     ]
   },
   {
@@ -54,7 +53,6 @@ export default function Screen03Directions({ onUseDirection }) {
 
   return (
     <div className="s03-warm-wrapper">
-      <TopBar variant="dashboard" />
       <div className="s03-warm">
         {/* Centered Header Area */}
         <div className="s03-warm__header enter">

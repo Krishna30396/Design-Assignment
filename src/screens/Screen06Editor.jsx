@@ -23,7 +23,15 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
   const [review, setReview] = useState(null);
   const [conflict, setConflict] = useState(null);
   const [toast, setToast] = useState(null);
-  
+
+  // Local editable copy of the template's sections — on-canvas double-click
+  // edits and inspector-panel edits both write through here, so the two
+  // surfaces (canvas + panel) always show the same live content.
+  const [sections, setSections] = useState(template.sections);
+  const handleEditField = (sectionId, field, value) => {
+    setSections((prev) => prev.map((s) => (s.id === sectionId ? { ...s, [field]: value } : s)));
+  };
+
   // Right tab panel starts collapsed
   const [inspectorCollapsed, setInspectorCollapsed] = useState(true);
 
@@ -49,7 +57,7 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
   ]);
   const [isAiTyping, setIsAiTyping] = useState(false);
 
-  const selected = template.sections.find((s) => s.id === selectedId);
+  const selected = sections.find((s) => s.id === selectedId);
 
   const handleSendPrompt = (promptText) => {
     if (!promptText.trim()) return;
@@ -124,9 +132,10 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
               }}
             >
               <WebsitePreview
-                template={template}
+                template={{ ...template, sections }}
                 selectedId={selectedId}
                 onSelect={setSelectedId}
+                onEditField={handleEditField}
                 onAI={(id) => {
                   setSelectedId(id);
                   setInspectorCollapsed(false);
@@ -158,6 +167,7 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
               <FigmaManualInspector
                 selectedSection={selected}
                 onUpdateSection={() => setToast("Updated design layer")}
+                onEditField={(field, value) => handleEditField(selectedId, field, value)}
               />
             ) : (
               <AIChatInspector
@@ -209,6 +219,10 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
         onSendPrompt={handleSendPrompt}
         activeTool={activeTool}
         onToolChange={setActiveTool}
+        zoom={zoom}
+        onZoomChange={setZoom}
+        onUndo={() => setToast("Undo")}
+        onRedo={() => setToast("Redo")}
       />
     </>
   );

@@ -5,14 +5,19 @@ import "./FigmaBottomBar.css";
 const TOOLS = [
   { key: "select", label: "Select", Icon: SelectIcon },
   { key: "frame", label: "Frame", Icon: FrameIcon },
+  { key: "shape", label: "Shape", Icon: ShapeIcon },
   { key: "text", label: "Text", Icon: TextToolIcon },
 ];
 
 /**
  * FigmaBottomBar — Claude-style unified bottom bar.
  * mode "ai"     → full chat bar: row 1 input, row 2 [+ attach] / [toggle][send].
- * mode "manual" → collapses to a single-line Figma-style tool row (much
- *                 narrower, auto width) with the Design/AI toggle beside it.
+ * mode "manual" → single-line Figma-style tool row: tools, undo/redo, zoom,
+ *                 and the Design/AI toggle.
+ *
+ * Both modes share the exact same outer width (see figma-sticky-bar's width
+ * rule in the CSS) — only the bar's height/content differs — so toggling
+ * modes never shrinks or grows the bar itself.
  *
  * Rendered via a portal into document.body so position:fixed centers on the
  * real viewport — an ancestor (.stage) applies a CSS transform for zoom,
@@ -26,6 +31,10 @@ export default function FigmaBottomBar({
   onAttach,
   activeTool = "select",
   onToolChange,
+  zoom = 100,
+  onZoomChange,
+  onUndo,
+  onRedo,
 }) {
   const [promptText, setPromptText] = useState("");
   const [attachedName, setAttachedName] = useState(null);
@@ -68,7 +77,7 @@ export default function FigmaBottomBar({
     // OPEN width) rather than the panel's live state, so the bar structurally
     // can never reach under the inspector at any viewport size, whether the
     // panel is open, collapsed, or mid-transition.
-    <div className={`figma-sticky-bar ${isAi ? "figma-sticky-bar--ai" : "figma-sticky-bar--tools"}`}>
+    <div className="figma-sticky-bar">
       {isAi ? (
         <form className="figma-sticky-bar__inner figma-sticky-bar__inner--ai enter" onSubmit={handlePromptSubmit}>
           {/* Row 1 — full-width chat input */}
@@ -143,6 +152,42 @@ export default function FigmaBottomBar({
               </button>
             ))}
           </div>
+
+          <div className="figma-bar__divider-v" />
+
+          <div className="figma-bar__tools">
+            <button type="button" className="figma-bar__tool-btn" onClick={() => onUndo && onUndo()} title="Undo" aria-label="Undo">
+              <UndoIcon />
+            </button>
+            <button type="button" className="figma-bar__tool-btn" onClick={() => onRedo && onRedo()} title="Redo" aria-label="Redo">
+              <RedoIcon />
+            </button>
+          </div>
+
+          <div className="figma-bar__divider-v" />
+
+          <div className="figma-bar__zoom">
+            <button
+              type="button"
+              className="figma-bar__zoom-btn"
+              onClick={() => onZoomChange && onZoomChange(Math.max(25, zoom - 10))}
+              title="Zoom out"
+              aria-label="Zoom out"
+            >
+              −
+            </button>
+            <span className="figma-bar__zoom-value">{zoom}%</span>
+            <button
+              type="button"
+              className="figma-bar__zoom-btn"
+              onClick={() => onZoomChange && onZoomChange(Math.min(200, zoom + 10))}
+              title="Zoom in"
+              aria-label="Zoom in"
+            >
+              +
+            </button>
+          </div>
+
           <div className="figma-bar__divider-v" />
           <ModeToggle mode={mode} onModeChange={onModeChange} />
         </div>
@@ -211,6 +256,33 @@ function TextToolIcon() {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
       <path d="M4 5h16M12 5v14" />
+    </svg>
+  );
+}
+
+function ShapeIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <rect x="3" y="3" width="11" height="11" rx="2" />
+      <circle cx="17" cy="17" r="4" />
+    </svg>
+  );
+}
+
+function UndoIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 10h9a5 5 0 0 1 0 10h-2" />
+      <polyline points="8 5 4 10 8 15" />
+    </svg>
+  );
+}
+
+function RedoIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 10h-9a5 5 0 0 0 0 10h2" />
+      <polyline points="16 5 20 10 16 15" />
     </svg>
   );
 }
