@@ -23,6 +23,7 @@ export default function EditorShell({
   onRedo,
   zoom,
   onZoomChange,
+  saveStatus,
   history, // Past Changes entries for the History Log drawer
   onRestore,
   children, // optional overlay layer: modals, toasts — anchored to the whole shell
@@ -37,6 +38,7 @@ export default function EditorShell({
         onRedo={onRedo}
         zoom={zoom}
         onZoomChange={onZoomChange}
+        saveStatus={saveStatus}
       />
       <div className="editor-shell__body">
         <LeftRail active={railActive} onChange={onRailChange} />

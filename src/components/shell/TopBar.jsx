@@ -9,6 +9,7 @@ export default function TopBar({
   onRedo,
   zoom,
   onZoomChange,
+  saveStatus = "saved", // "saved" | "saving" | "offline"
   extraLeft = null,
 }) {
   if (variant === "dashboard") {
@@ -53,6 +54,27 @@ export default function TopBar({
         )}
         {extraLeft}
       </div>
+
+      {/* Truly centered regardless of how wide the left/right groups are —
+          absolute + translateX against the header's own position:relative,
+          not a flex child, so it never nudges when Undo/Redo or zoom show up. */}
+      <div className="top-bar__save-status" data-state={saveStatus}>
+        {saveStatus === "saving" ? (
+          <SpinnerIcon />
+        ) : saveStatus === "offline" ? (
+          <OfflineIcon />
+        ) : (
+          <CheckIcon />
+        )}
+        <span>
+          {saveStatus === "saving"
+            ? "Saving…"
+            : saveStatus === "offline"
+            ? "Offline — progress saved"
+            : "Progress saved"}
+        </span>
+      </div>
+
       <span className="spacer" />
       <div className="row" style={{ gap: "var(--space-3)" }}>
         {typeof zoom === "number" && (
@@ -115,6 +137,36 @@ function RedoIcon() {
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M20 10h-9a5 5 0 0 0 0 10h2" />
       <polyline points="16 5 20 10 16 15" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
+
+function SpinnerIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" className="top-bar__spinner">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="42 100" />
+    </svg>
+  );
+}
+
+function OfflineIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="1" y1="1" x2="23" y2="23" />
+      <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55" />
+      <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
+      <path d="M10.71 5.05A16 16 0 0 1 22.58 9" />
+      <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88" />
+      <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+      <line x1="12" y1="20" x2="12.01" y2="20" />
     </svg>
   );
 }

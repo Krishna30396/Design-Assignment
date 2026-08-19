@@ -90,6 +90,42 @@
   color: var(--color-ink);
 }
 
+/* Centered via absolute positioning against .top-bar's position:relative —
+   not a flex child of either side group — so it never shifts when Undo/Redo
+   or the zoom stepper show/hide. */
+.top-bar__save-status {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-muted);
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+.top-bar__save-status[data-state="saved"] {
+  color: var(--color-success-dark, var(--color-muted));
+}
+.top-bar__save-status[data-state="saving"] {
+  color: var(--color-muted);
+}
+.top-bar__save-status[data-state="offline"] {
+  color: var(--color-coral-dark);
+}
+
+.top-bar__spinner {
+  animation: top-bar-spin 800ms linear infinite;
+}
+@keyframes top-bar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .top-bar__avatar {
   width: 28px;
   height: 28px;

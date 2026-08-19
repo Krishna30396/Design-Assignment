@@ -8,6 +8,7 @@ import ChangeReviewModal from "../components/ChangeReviewModal.jsx";
 import ConflictModal from "../components/ConflictModal.jsx";
 import Toast from "../components/Toast.jsx";
 import { captureSection } from "../lib/screenshot.js";
+import useOnlineStatus from "../hooks/useOnlineStatus.js";
 import "./Screen06Editor.css";
 
 // Text fields a section might carry — mirrors FigmaManualInspector's
@@ -44,6 +45,8 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
   const [review, setReview] = useState(null);
   const [conflict, setConflict] = useState(null);
   const [toast, setToast] = useState(null);
+  const isOnline = useOnlineStatus();
+  const [saveStatus, setSaveStatus] = useState("saved"); // "saved" | "saving" — offline overrides this for display
 
   // Local editable copy of the template's sections — on-canvas double-click
   // edits and inspector-panel edits both write through here, so the two
@@ -143,6 +146,7 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
   };
 
   const handleEditField = (sectionId, field, value) => {
+    setSaveStatus("saving");
     // Capture the "before" screenshot once per edit burst — the very first
     // keystroke after the last commit — since html2canvas clones the DOM
     // synchronously at call time, this reliably grabs the pre-edit state
@@ -174,6 +178,7 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
         }
         return current;
       });
+      setSaveStatus("saved");
     }, 900);
   };
 
@@ -224,6 +229,25 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
     };
 
     setChatMessages((prev) => [...prev, userMsg]);
+
+    // No point pretending to reach Arch when there's no connection — show
+    // the error state right away instead of a fake typing indicator that
+    // can never resolve.
+    if (!isOnline) {
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          id: `ai-${Date.now()}`,
+          sender: "ai",
+          error: true,
+          text: "You're offline, so this couldn't be sent to Arch. Your edits so far are still saved locally.",
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          retryPrompt: promptText,
+        },
+      ]);
+      return;
+    }
+
     setIsAiTyping(true);
     setToast(`Processing: "${promptText}"`);
 
@@ -273,9 +297,11 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
           if (after.body !== undefined) after.body = tighten(before.body);
           const changedKeys = Object.keys(after).filter((k) => String(before[k] ?? "") !== String(after[k] ?? ""));
           if (changedKeys.length) {
+            setSaveStatus("saving");
             const beforeImage = await captureSection(section.id);
             setSections((prev) => prev.map((s) => (s.id === section.id ? { ...s, ...after } : s)));
             sectionSnapshotsRef.current[section.id] = after;
+            setSaveStatus("saved");
             // Give React a moment to paint the new content before capturing
             // the "after" shot.
             await new Promise((resolve) => setTimeout(resolve, 60));
@@ -316,9 +342,11 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
       const after = { ...before };
       if (after.title !== undefined) after.title = tighten(before.title);
       if (after.body !== undefined) after.body = tighten(before.body);
+      setSaveStatus("saving");
       const beforeImage = await captureSection(sectionId);
       setSections((prev) => prev.map((s) => (s.id === sectionId ? { ...s, ...after } : s)));
       sectionSnapshotsRef.current[sectionId] = after;
+      setSaveStatus("saved");
       await new Promise((resolve) => setTimeout(resolve, 60));
       const afterImage = await captureSection(sectionId);
       pushHistoryEntry("ai", sectionId, section.label?.split(" — ")[0] || "Section", before, after, beforeImage, afterImage);
@@ -371,6 +399,7 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
         onRedo={() => setToast("Redo")}
         zoom={zoom}
         onZoomChange={setZoom}
+        saveStatus={!isOnline ? "offline" : saveStatus}
         history={history}
         onRestore={handleRestore}
         inspector={
@@ -399,6 +428,7 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
               <AIChatInspector
                 messages={chatMessages}
                 isTyping={isAiTyping}
+                isOnline={isOnline}
                 onSendPrompt={handleSendPrompt}
                 onOpenProposal={(proposal) => setReview(proposal)}
               />
