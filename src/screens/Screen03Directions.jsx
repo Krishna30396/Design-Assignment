@@ -56,9 +56,9 @@ export default function Screen03Directions({ onUseDirection }) {
       <div className="s03-warm">
         {/* Centered Header Area */}
         <div className="s03-warm__header enter">
-          <h1 className="s03-warm__title">Website Directions</h1>
+          <h1 className="s03-warm__title">Pick your <em>direction</em></h1>
           <p className="s03-warm__subtitle">
-            Based on your input, here are three curated approaches for your brand. We've highlighted the recommended direction.
+            Three layout styles generated from your brief — the recommended one is highlighted.
           </p>
 
 
@@ -106,7 +106,6 @@ export default function Screen03Directions({ onUseDirection }) {
                     }}
                   >
                     <span>Use this direction</span>
-                    <span className="s03-warm__cta-arrow">→</span>
                   </button>
                 </div>
               </div>

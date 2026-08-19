@@ -3,10 +3,13 @@ import { createPortal } from "react-dom";
 import "./FigmaBottomBar.css";
 
 const TOOLS = [
-  { key: "select", label: "Select", Icon: SelectIcon },
-  { key: "frame", label: "Frame", Icon: FrameIcon },
-  { key: "shape", label: "Shape", Icon: ShapeIcon },
-  { key: "text", label: "Text", Icon: TextToolIcon },
+  { key: "select", label: "Select", Icon: SelectIcon, chevron: true },
+  { key: "frame", label: "Frame", Icon: FrameIcon, chevron: true },
+  { key: "shape", label: "Shape", Icon: ShapeIcon, chevron: true },
+  { key: "pen", label: "Pen", Icon: PenIcon, chevron: true },
+  { key: "text", label: "Text", Icon: TextToolIcon, chevron: true },
+  { key: "comment", label: "Comment", Icon: CommentIcon },
+  { key: "more", label: "More tools", Icon: MoreIcon },
 ];
 
 /**
@@ -31,10 +34,6 @@ export default function FigmaBottomBar({
   onAttach,
   activeTool = "select",
   onToolChange,
-  zoom = 100,
-  onZoomChange,
-  onUndo,
-  onRedo,
 }) {
   const [promptText, setPromptText] = useState("");
   const [attachedName, setAttachedName] = useState(null);
@@ -62,6 +61,9 @@ export default function FigmaBottomBar({
     if (!file) return;
     setAttachedName(file.name);
     if (onAttach) onAttach(file);
+    // Attaching from Design mode surfaces the attachment in the AI chat,
+    // since that's the only surface with room to show it.
+    if (!isAi && onModeChange) onModeChange("ai");
     e.target.value = "";
   };
 
@@ -78,53 +80,41 @@ export default function FigmaBottomBar({
     // can never reach under the inspector at any viewport size, whether the
     // panel is open, collapsed, or mid-transition.
     <div className="figma-sticky-bar">
-      {isAi ? (
-        <form className="figma-sticky-bar__inner figma-sticky-bar__inner--ai enter" onSubmit={handlePromptSubmit}>
-          {/* Row 1 — full-width chat input */}
-          <div className="figma-bar__chat-area">
-            <input
-              type="text"
-              className="figma-bar__chat-input"
-              placeholder="Ask Arch to tweak layout, colors, copy…"
-              value={promptText}
-              onChange={(e) => setPromptText(e.target.value)}
-              onKeyDown={handleKeyDown}
-            />
-          </div>
-
-          {/* Row 2 — attach (left) · toggle + send (right) */}
-          <div className="figma-bar__row2">
-            <div className="figma-bar__row2-left">
-              <button
-                type="button"
-                className="figma-bar__attach-btn"
-                onClick={handleAttachClick}
-                title="Add an image or document"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19" />
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                </svg>
-              </button>
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*,.pdf,.doc,.docx"
+        onChange={handleFileChange}
+        style={{ display: "none" }}
+      />
+      {/*
+        __inner is ALWAYS the same <div>, never swapped for a different tag
+        across modes — only its modifier class + height change, and those
+        are transitioned in CSS. That's what makes the mode switch read as
+        one continuous interaction (height easing, icons cross-fading) instead
+        of the whole bar unmounting and replaying its entrance animation
+        ("refreshing"), which is what happened when this was a form/div swap.
+        Only the innermost content (figma-bar__content) actually
+        mounts/unmounts per mode, so just that piece gets a quick fade-in.
+      */}
+      <div className={`figma-sticky-bar__inner figma-sticky-bar__inner--${isAi ? "ai" : "tools"} enter`}>
+        {isAi ? (
+          <form className="figma-bar__content figma-bar__content--ai" onSubmit={handlePromptSubmit}>
+            {/* Row 1 — chat input + send share the same lane while the prompt
+                is a single line; the toggle stays isolated in row 2 so its
+                position never shifts. */}
+            <div className="figma-bar__chat-area">
               <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*,.pdf,.doc,.docx"
-                onChange={handleFileChange}
-                style={{ display: "none" }}
+                type="text"
+                className="figma-bar__chat-input"
+                placeholder="Ask Arch to tweak layout, colors, copy…"
+                value={promptText}
+                onChange={(e) => setPromptText(e.target.value)}
+                onKeyDown={handleKeyDown}
               />
-              {attachedName && (
-                <span className="figma-bar__attachment-chip" title={attachedName}>
-                  {attachedName}
-                </span>
-              )}
-            </div>
-
-            <div className="figma-bar__row2-right">
-              <ModeToggle mode={mode} onModeChange={onModeChange} />
               <button
                 type="submit"
-                className="figma-bar__send-btn"
+                className="figma-bar__icon-btn figma-bar__send-btn"
                 disabled={!promptText.trim()}
                 title="Send"
               >
@@ -134,64 +124,68 @@ export default function FigmaBottomBar({
                 </svg>
               </button>
             </div>
-          </div>
-        </form>
-      ) : (
-        <div className="figma-sticky-bar__inner figma-sticky-bar__inner--tools enter">
-          <div className="figma-bar__tools">
-            {TOOLS.map(({ key, label, Icon }) => (
+
+            {/* Row 2 — attach (left) · toggle (right) */}
+            <div className="figma-bar__row2">
+              <div className="figma-bar__row2-left">
+                <button
+                  type="button"
+                  className="figma-bar__icon-btn figma-bar__tool-btn"
+                  onClick={handleAttachClick}
+                  title="Add an image or document"
+                  aria-label="Attach"
+                >
+                  <PlusIcon />
+                </button>
+                {attachedName && (
+                  <span className="figma-bar__attachment-chip" title={attachedName}>
+                    {attachedName}
+                  </span>
+                )}
+              </div>
+
+              <div className="figma-bar__row2-right">
+                <ModeToggle mode={mode} onModeChange={onModeChange} />
+              </div>
+            </div>
+          </form>
+        ) : (
+          <div className="figma-bar__content figma-bar__content--tools">
+            {/* One continuous Figma-style tool row — attach (+) sits in the
+                same leftmost position AI mode's attach button holds, using
+                the exact same icon-button token, then the rest matches the
+                reference toolbar (icon + dropdown chevron per tool, comment
+                + more at the end, no separators between them). */}
+            <div className="figma-bar__tools">
               <button
-                key={key}
                 type="button"
-                className={`figma-bar__tool-btn ${activeTool === key ? "is-active" : ""}`}
-                onClick={() => onToolChange && onToolChange(key)}
-                title={label}
-                aria-label={label}
+                className="figma-bar__icon-btn figma-bar__tool-btn"
+                onClick={handleAttachClick}
+                title="Add an image or document"
+                aria-label="Attach"
               >
-                <Icon />
+                <PlusIcon />
               </button>
-            ))}
+              {TOOLS.map(({ key, label, Icon, chevron }) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`figma-bar__icon-btn figma-bar__tool-btn ${activeTool === key ? "is-active" : ""}`}
+                  onClick={() => onToolChange && onToolChange(key)}
+                  title={label}
+                  aria-label={label}
+                >
+                  <Icon />
+                  {chevron && <ChevronDownIcon />}
+                </button>
+              ))}
+            </div>
+
+            <div className="figma-bar__divider-v" />
+            <ModeToggle mode={mode} onModeChange={onModeChange} />
           </div>
-
-          <div className="figma-bar__divider-v" />
-
-          <div className="figma-bar__tools">
-            <button type="button" className="figma-bar__tool-btn" onClick={() => onUndo && onUndo()} title="Undo" aria-label="Undo">
-              <UndoIcon />
-            </button>
-            <button type="button" className="figma-bar__tool-btn" onClick={() => onRedo && onRedo()} title="Redo" aria-label="Redo">
-              <RedoIcon />
-            </button>
-          </div>
-
-          <div className="figma-bar__divider-v" />
-
-          <div className="figma-bar__zoom">
-            <button
-              type="button"
-              className="figma-bar__zoom-btn"
-              onClick={() => onZoomChange && onZoomChange(Math.max(25, zoom - 10))}
-              title="Zoom out"
-              aria-label="Zoom out"
-            >
-              −
-            </button>
-            <span className="figma-bar__zoom-value">{zoom}%</span>
-            <button
-              type="button"
-              className="figma-bar__zoom-btn"
-              onClick={() => onZoomChange && onZoomChange(Math.min(200, zoom + 10))}
-              title="Zoom in"
-              aria-label="Zoom in"
-            >
-              +
-            </button>
-          </div>
-
-          <div className="figma-bar__divider-v" />
-          <ModeToggle mode={mode} onModeChange={onModeChange} />
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 
@@ -207,12 +201,6 @@ function ModeToggle({ mode, onModeChange }) {
         onClick={() => onModeChange && onModeChange("manual")}
         title="Design overview & manual inspector"
       >
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="3" y="3" width="7" height="7" />
-          <rect x="14" y="3" width="7" height="7" />
-          <rect x="14" y="14" width="7" height="7" />
-          <rect x="3" y="14" width="7" height="7" />
-        </svg>
         <span>Design</span>
       </button>
       <button
@@ -221,18 +209,9 @@ function ModeToggle({ mode, onModeChange }) {
         onClick={() => onModeChange && onModeChange("ai")}
         title="AI chat assistant"
       >
-        <SparklesIcon />
         <span>AI</span>
       </button>
     </div>
-  );
-}
-
-function SparklesIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-      <path d="M7 1L8.2 4.8L12 6L8.2 7.2L7 11L5.8 7.2L2 6L5.8 4.8L7 1Z" fill="currentColor" />
-    </svg>
   );
 }
 
@@ -263,26 +242,52 @@ function TextToolIcon() {
 function ShapeIcon() {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="3" y="3" width="11" height="11" rx="2" />
-      <circle cx="17" cy="17" r="4" />
+      <rect x="4" y="4" width="16" height="16" rx="3" />
     </svg>
   );
 }
 
-function UndoIcon() {
+function PenIcon() {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 10h9a5 5 0 0 1 0 10h-2" />
-      <polyline points="8 5 4 10 8 15" />
+      <path d="M12 19l7-7 3 3-7 7-3-3z" />
+      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18" />
     </svg>
   );
 }
 
-function RedoIcon() {
+function CommentIcon() {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M20 10h-9a5 5 0 0 0 0 10h2" />
-      <polyline points="16 5 20 10 16 15" />
+      <path d="M21 11.5a8.38 8.38 0 0 1-4.5 7.4 8.5 8.5 0 0 1-8.9-.4L3 21l1.9-4.6a8.38 8.38 0 0 1-.9-3.9 8.5 8.5 0 0 1 8.5-8.5h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  );
+}
+
+function MoreIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+      <circle cx="7" cy="7" r="2" />
+      <circle cx="17" cy="7" r="2" />
+      <circle cx="7" cy="17" r="2" />
+      <circle cx="17" cy="17" r="2" />
+    </svg>
+  );
+}
+
+function ChevronDownIcon() {
+  return (
+    <svg width="8" height="8" viewBox="0 0 10 10" fill="none" className="figma-bar__tool-chevron">
+      <path d="M2.5 4L5 6.5L7.5 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function PlusIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <line x1="12" y1="5" x2="12" y2="19" />
+      <line x1="5" y1="12" x2="19" y2="12" />
     </svg>
   );
 }

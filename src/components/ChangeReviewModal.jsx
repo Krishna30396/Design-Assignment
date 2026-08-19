@@ -6,80 +6,51 @@ import "./ChangeReviewModal.css";
 /**
  * Screen 08 — AI Change Review (spec §08). Reused wherever a "major
  * change" needs review-before-apply (screens 05, 06, 09 per prototype map).
+ * Shows only the proposed look — no before/after toggle — since it's opened
+ * from a single clickable proposal card in chat, not a bulk diff review.
  */
 export default function ChangeReviewModal({
   request = "Make the homepage feel more premium and less crowded.",
   changes,
   onApply,
-  onReviewIndividually,
   onCancel,
 }) {
-  const [selected, setSelected] = useState(() => new Set(changes.map((c) => c.id)));
-  const [showAfter, setShowAfter] = useState(true);
   const [applying, setApplying] = useState(false);
-
-  const toggle = (id) =>
-    setSelected((s) => {
-      const next = new Set(s);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
+  const change = changes[0];
 
   const handleApply = () => {
     setApplying(true);
-    setTimeout(() => onApply(changes.filter((c) => selected.has(c.id))), 500);
+    setTimeout(() => onApply(changes), 500);
   };
 
   return (
-    <Modal width={620}>
+    <Modal width={560} onClose={onCancel}>
       <p className="t-small c-muted crv__request">"{request}"</p>
       <h3 className="t-h2 c-ink" style={{ marginTop: 6 }}>
-        I'd make {changes.length} changes.
+        I'd make {changes.length === 1 ? "one change" : `${changes.length} changes`}.
       </h3>
 
-      <div className="row crv__toggle-row">
-        <div className="crv__switch">
-          <button
-            type="button"
-            className={!showAfter ? "is-active" : ""}
-            onClick={() => setShowAfter(false)}
-          >
-            Before
-          </button>
-          <button
-            type="button"
-            className={showAfter ? "is-active" : ""}
-            onClick={() => setShowAfter(true)}
-          >
-            After
-          </button>
+      {/* Abstract wireframe of the proposed look only — this is a "here's
+          what it'll look like" preview, not a before/after diff. */}
+      <div className="crv__wireframe crv__wireframe--after">
+        <div className="crv__wf-badge">PROPOSED</div>
+        <div className="crv__wf-content">
+          <div className="crv__wf-eyebrow" />
+          <div className="crv__wf-title" />
+          <div className="crv__wf-body" />
+          <div className="crv__wf-btn" />
         </div>
       </div>
 
       <div className="crv__list">
-        {changes.map((c) => (
-          <div className={`crv__item ${c.conflict ? "is-conflict" : ""}`} key={c.id}>
-            <label className="crv__checkbox">
-              <input
-                type="checkbox"
-                checked={selected.has(c.id)}
-                onChange={() => toggle(c.id)}
-              />
-              <span />
-            </label>
-            <div className="stack" style={{ gap: 2 }}>
-              <span className="t-body c-ink" style={{ fontWeight: 500 }}>
-                {c.location}
-              </span>
-              <span className="t-small c-muted">
-                {showAfter ? c.after : c.before || c.reason}
-              </span>
-              {c.conflict && (
-                <span className="t-small crv__conflict-flag">Conflicts with a manual edit</span>
-              )}
-            </div>
+        <div className="crv__item">
+          <div className="stack" style={{ gap: 2 }}>
+            <span className="t-body c-ink" style={{ fontWeight: 500 }}>
+              {change.location}
+            </span>
+            <span className="t-small c-muted">{change.after}</span>
           </div>
-        ))}
+        </div>
       </div>
 
       <div className="row crv__footer">
@@ -87,14 +58,8 @@ export default function ChangeReviewModal({
           Cancel
         </button>
         <span className="spacer" />
-        <Button
-          variant="secondary"
-          onClick={() => onReviewIndividually && onReviewIndividually(changes[0])}
-        >
-          Review individually
-        </Button>
-        <Button variant="primary" loading={applying} onClick={handleApply} disabled={selected.size === 0}>
-          Apply changes
+        <Button variant="primary" loading={applying} onClick={handleApply}>
+          Apply change{changes.length !== 1 ? "s" : ""}
         </Button>
       </div>
     </Modal>

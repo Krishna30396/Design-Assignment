@@ -1,0 +1,93 @@
+.section-preview {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 160px;
+  text-align: center;
+}
+
+.section-preview--after {
+  background: var(--color-ai-tint);
+  border-color: var(--color-peach-ring);
+}
+
+.section-preview__field.is-changed {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.section-preview__eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-coral);
+}
+
+.section-preview__title {
+  font-family: var(--font-editorial);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 4px 0 0;
+}
+
+.section-preview__quote {
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--color-ink);
+  margin: 4px 0 0;
+  max-width: 90%;
+}
+
+.section-preview__author {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.section-preview__body {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-muted);
+  margin: 4px 0 0;
+}
+
+.section-preview__cta {
+  margin-top: var(--space-1);
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-coral);
+  color: var(--color-on-accent);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Compact — used inline in the AI chat message bubble, where the column is
+   narrower than the diff modal's half of a 780px sheet. */
+.section-preview--compact {
+  padding: var(--space-3);
+  min-height: 0;
+  gap: 4px;
+}
+.section-preview--compact .section-preview__title {
+  font-size: 14px;
+}
+.section-preview--compact .section-preview__body {
+  font-size: 11px;
+}
+.section-preview--compact .section-preview__quote {
+  font-size: 11.5px;
+}
+.section-preview--compact .section-preview__eyebrow {
+  font-size: 9px;
+}
+.section-preview--compact .section-preview__cta {
+  font-size: 10px;
+  padding: 4px 12px;
+}

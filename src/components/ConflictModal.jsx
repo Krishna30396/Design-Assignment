@@ -20,7 +20,7 @@ export default function ConflictModal({
   const [choice, setChoice] = useState(null);
 
   return (
-    <Modal width={640}>
+    <Modal width={640} onClose={onCancel}>
       <p className="t-small c-muted">Conflict detected</p>
       <h3 className="t-h2 c-ink" style={{ marginTop: 4 }}>
         {message}

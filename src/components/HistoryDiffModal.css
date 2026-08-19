@@ -1,0 +1,108 @@
+.diff-modal__top {
+  margin-bottom: var(--space-4);
+}
+
+.diff-modal__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.diff-modal__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.diff-modal__col-header {
+  padding-bottom: var(--space-1);
+}
+
+/* Real section screenshots, captured with html2canvas at edit time. The
+   After shot gets a coral outline + glow + badge so it's unmistakable which
+   side changed even at a glance. */
+.diff-modal__shot {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-line);
+  background: var(--color-canvas);
+}
+
+.diff-modal__shot-wrap {
+  position: relative;
+}
+
+.diff-modal__shot--changed {
+  border: 2px solid var(--color-coral);
+  box-shadow: 0 0 0 4px var(--color-peach-ring), 0 8px 24px rgba(240, 106, 74, 0.25);
+}
+
+.diff-modal__shot-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--color-coral);
+  color: var(--color-on-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 8px rgba(240, 106, 74, 0.35);
+}
+
+.diff-modal__footer {
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--space-4);
+  gap: var(--space-3);
+}
+
+.diff-modal__close-x {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-sand);
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  color: var(--color-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 180ms ease;
+  z-index: 1;
+}
+.diff-modal__close-x:hover {
+  background: var(--color-sand-active);
+  color: var(--color-ink);
+}
+
+/* History Badges / Tags — icon-only, shared with HistorySidebar */
+.history-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.history-tag--ai {
+  background: var(--color-ai-tint);
+  color: var(--color-coral-dark);
+  border: 1px solid var(--color-peach-ring);
+}
+
+.history-tag--human {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+}

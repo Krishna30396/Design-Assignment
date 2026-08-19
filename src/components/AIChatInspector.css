@@ -26,6 +26,7 @@
   display: grid;
   place-items: center;
   font-size: 14px;
+  font-weight: 700;
   box-shadow: 0 2px 8px var(--color-coral-ring);
 }
 
@@ -81,6 +82,7 @@
   display: grid;
   place-items: center;
   font-size: 11px;
+  font-weight: 700;
   flex-shrink: 0;
 }
 
@@ -100,6 +102,57 @@
   border-bottom-right-radius: 2px;
 }
 
+.ai-chat__ba {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ai-chat__ba-label {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 4px;
+}
+
+.ai-chat__ba-label--after {
+  color: var(--color-coral);
+}
+
+.ai-chat__ba-shot {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--color-line);
+}
+
+.ai-chat__ba-shot-wrap {
+  position: relative;
+}
+
+.ai-chat__ba-shot--changed {
+  border: 2px solid var(--color-coral);
+  box-shadow: 0 0 0 3px var(--color-peach-ring);
+}
+
+.ai-chat__ba-shot-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: var(--color-coral);
+  color: var(--color-on-accent);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
 .ai-chat__action-pill {
   display: inline-block;
   margin-top: 8px;
@@ -109,6 +162,57 @@
   font-size: 10px;
   font-weight: 600;
   border-radius: 10px;
+}
+
+.ai-chat__proposal-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-peach-ring);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 180ms ease;
+  text-align: left;
+}
+.ai-chat__proposal-card:hover {
+  border-color: var(--color-coral);
+  box-shadow: var(--elevation-card);
+  background: var(--color-ai-tint);
+}
+
+.ai-chat__proposal-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-ai-tint);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.ai-chat__proposal-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-coral-dark);
+}
+
+.ai-chat__proposal-sub {
+  font-size: 10px;
+  color: var(--color-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-chat__proposal-arrow {
+  color: var(--color-coral);
+  font-size: 13px;
+  flex-shrink: 0;
 }
 
 .ai-chat__chips {

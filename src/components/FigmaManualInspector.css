@@ -10,30 +10,104 @@
   user-select: none;
 }
 
-.figma-insp__top-tabs {
+/* Overview (left) and Specs (right) are tabs — only one pane's content
+   shows at a time. Text-align keeps the labels reading left/right, the
+   same positions they held back when both were shown split side by side. */
+.figma-insp__pane-tabs {
   display: flex;
   border-bottom: 1px solid var(--color-line);
-  background: var(--color-ai-tint);
+  margin-bottom: 4px;
 }
 
-.figma-insp__top-tab {
+.figma-insp__pane-tab {
   flex: 1;
-  height: 36px;
+  height: 32px;
   border: none;
   background: transparent;
   color: var(--color-muted);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   cursor: pointer;
   border-bottom: 2px solid transparent;
   transition: all 180ms ease;
 }
+.figma-insp__pane-tab:first-child {
+  text-align: left;
+}
+.figma-insp__pane-tab:last-child {
+  text-align: right;
+}
 
-.figma-insp__top-tab.is-active {
+.figma-insp__pane-tab.is-active {
   color: var(--color-coral);
-  font-weight: 600;
   border-bottom-color: var(--color-coral);
-  background: var(--color-surface);
+}
+
+.figma-insp__pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.figma-insp__empty {
+  font-size: 12px;
+  color: var(--color-muted);
+  padding: 10px 0 2px;
+  margin: 0;
+}
+
+/* Overview field list — plain text rows, not boxed inputs. Each row
+   expands in place on click to reveal its editable field (accordion). */
+.figma-insp__ov-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.figma-insp__ov-row {
+  border-bottom: 1px solid var(--color-line);
+}
+.figma-insp__ov-row:last-child {
+  border-bottom: none;
+}
+
+.figma-insp__ov-row-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  padding: 9px 0;
+  cursor: pointer;
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+.figma-insp__ov-row-head:hover {
+  color: var(--color-coral);
+}
+
+.figma-insp__ov-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--color-ink);
+  outline: none;
+  padding: 0 0 10px;
+}
+
+.figma-insp__ov-input.figma-insp__textarea {
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 10px;
 }
 
 .figma-insp__header {
@@ -202,4 +276,130 @@
 }
 .figma-insp__palette-chip:hover {
   transform: scale(1.15);
+}
+
+/* Overview section headings — small coral eyebrow ("Section", "Typography",
+   "Spacing", "Background") over a darker item label ("Alignment",
+   "Headline"…), matching the reference layout. */
+.figma-insp__eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-coral);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.figma-insp__item-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.figma-insp__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.figma-insp__field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.figma-insp__pencil-btn {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.figma-insp__pencil-btn:hover {
+  background: var(--color-ai-tint);
+  color: var(--color-coral);
+}
+
+.figma-insp__field-preview {
+  width: 100%;
+  text-align: left;
+  background: var(--color-ai-tint);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-ink);
+  cursor: text;
+}
+.figma-insp__field-preview:hover {
+  border-color: var(--color-coral-ring);
+}
+.figma-insp__field-preview em {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.figma-insp__field-input {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-coral);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--color-ink);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-peach-ring);
+}
+.figma-insp__field-input.figma-insp__textarea {
+  min-height: 56px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.figma-insp__slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.figma-insp__slider-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.figma-insp__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--color-line);
+  cursor: pointer;
+}
+.figma-insp__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.figma-insp__slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }

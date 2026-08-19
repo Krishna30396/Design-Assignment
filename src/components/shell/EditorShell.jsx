@@ -1,5 +1,6 @@
 import TopBar from "./TopBar.jsx";
 import LeftRail from "./LeftRail.jsx";
+import HistorySidebar from "../HistorySidebar.jsx";
 import "./EditorShell.css";
 
 /**
@@ -18,11 +19,25 @@ export default function EditorShell({
   onToggleInspector,
   onPreview,
   onPublish,
+  onUndo,
+  onRedo,
+  zoom,
+  onZoomChange,
+  history, // Past Changes entries for the History Log drawer
+  onRestore,
   children, // optional overlay layer: modals, toasts — anchored to the whole shell
 }) {
   return (
     <div className="editor-shell" style={{ position: "relative" }}>
-      <TopBar projectName={projectName} onPreview={onPreview} onPublish={onPublish} />
+      <TopBar
+        projectName={projectName}
+        onPreview={onPreview}
+        onPublish={onPublish}
+        onUndo={onUndo}
+        onRedo={onRedo}
+        zoom={zoom}
+        onZoomChange={onZoomChange}
+      />
       <div className="editor-shell__body">
         <LeftRail active={railActive} onChange={onRailChange} />
         <div className="editor-shell__canvas-wrap">
@@ -45,6 +60,7 @@ export default function EditorShell({
         </div>
       </div>
       {children}
+      <HistorySidebar entries={history} onRestore={onRestore} />
     </div>
   );
 }

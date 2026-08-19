@@ -32,18 +32,6 @@
   gap: 10px;
 }
 
-.s01-warm__logo-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: var(--color-coral);
-  color: var(--color-on-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(240, 106, 74, 0.25);
-}
-
 .s01-warm__brand-title {
   font-size: 19px;
   font-weight: 700;
@@ -101,15 +89,20 @@
   font-size: 12px;
 }
 
-/* Heading & Subtitle */
+/* Heading & Subtitle — same weight/emphasis pattern as Screen 02's
+   "Here is what I understand" (regular weight, coral italic accent word) */
 .s01-warm__heading {
   font-family: var(--font-editorial);
   font-size: clamp(32px, 3.6vw, 44px);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.18;
   color: var(--color-ink);
   margin: 0 0 10px 0;
-  letter-spacing: -0.015em;
+}
+
+.s01-warm__heading em {
+  font-style: italic;
+  color: var(--color-coral);
 }
 
 .s01-warm__subtitle {
@@ -120,9 +113,17 @@
   margin: 0 0 28px 0;
 }
 
-/* Integrated Input Box with Generate & Refine */
-.s01-warm__input-box {
+/* Input row — shortened input box (textarea + Refine) with Generate outside it */
+.s01-warm__input-row {
   width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.s01-warm__input-box {
+  flex: 1;
+  min-width: 0;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: 16px;
@@ -156,33 +157,26 @@
   min-height: 44px;
   display: flex;
   align-items: center;
-  padding-top: 10px;
+  padding: 11px 0;
 }
 
 .s01-warm__textarea::placeholder {
   color: var(--color-muted);
 }
 
-/* Generate & Refine Button Group */
-.s01-warm__btn-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-end;
-}
-
 .s01-warm__refine-btn {
   background: var(--color-sand);
   border: 1px solid var(--color-line);
   color: var(--color-ink);
-  padding: 12px 16px;
-  border-radius: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   white-space: nowrap;
   transition: all 180ms ease;
 }
@@ -196,15 +190,16 @@
   background: var(--color-coral);
   border: 1px solid var(--color-coral);
   color: var(--color-on-accent);
-  padding: 12px 20px;
-  border-radius: 12px;
+  padding: 9px 14px;
+  border-radius: 10px;
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
   white-space: nowrap;
   box-shadow: 0 4px 14px rgba(240, 106, 74, 0.28);
   transition: background-color 180ms ease, transform 150ms ease;
@@ -231,57 +226,7 @@
   margin-bottom: 0;
 }
 
-/* Category Quick Pills */
-.s01-warm__categories {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-top: 24px;
-}
-
-.s01-warm__cat-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.s01-warm__cat-pill {
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: 20px;
-  padding: 7px 16px;
-  color: var(--color-ink);
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 2px 6px rgba(32, 37, 43, 0.03);
-  transition: all 180ms ease;
-}
-
-.s01-warm__cat-pill:hover {
-  border-color: var(--color-coral);
-  color: var(--color-coral);
-  transform: translateY(-1px);
-}
-
-.s01-warm__cat-pill.active {
-  border-color: var(--color-coral);
-  background: var(--color-coral);
-  color: var(--color-on-accent);
-}
-
-.s01-warm__cat-icon {
-  font-size: 14px;
-}
-
-/* Bottom Feature Proof Bar */
+/* Bottom Flow Strip */
 .s01-warm__footer {
   width: 100%;
   max-width: 660px;
@@ -289,21 +234,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
+}
+
+.s01-warm__flow {
+  margin: 0;
   color: var(--color-muted);
   font-size: 13px;
-  font-weight: 500;
-  flex-wrap: wrap;
-}
-
-.s01-warm__feature-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.s01-warm__feature-icon {
-  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .s01-warm__scroll-arrow {
