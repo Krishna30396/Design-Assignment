@@ -3,7 +3,7 @@
   padding: 0 var(--space-2);
   border-radius: var(--radius-sm);
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-on-accent);
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -37,7 +37,7 @@
 }
 .sec-toolbar__btn:hover {
   background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 .sec-toolbar__btn.is-accent {
   color: var(--color-peach);

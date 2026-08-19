@@ -8,7 +8,7 @@
   background-color: var(--color-canvas);
   overflow: hidden;
   box-sizing: border-box;
-  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-editorial);
 }
 
 .s03-warm {
@@ -35,7 +35,7 @@
 }
 
 .s03-warm__title {
-  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-editorial);
   font-size: clamp(26px, 2.5vw, 34px);
   font-weight: 700;
   color: var(--color-ink);
@@ -60,7 +60,7 @@
 }
 
 .s03-warm__action-btn {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: 20px;
   padding: 6px 16px;
@@ -92,7 +92,7 @@
 
 .s03-warm__card {
   flex: 1;
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: 16px;
   overflow: hidden;
@@ -137,7 +137,7 @@
   top: 10px;
   left: 10px;
   background: var(--color-coral);
-  color: #ffffff;
+  color: var(--color-on-accent);
   font-size: 11px;
   font-weight: 700;
   padding: 4px 10px;
@@ -157,7 +157,7 @@
 }
 
 .s03-warm__card-title {
-  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-editorial);
   font-size: 17px;
   font-weight: 700;
   color: var(--color-ink);
@@ -218,12 +218,12 @@
 .s03-warm__cta-btn.primary {
   background: var(--color-coral);
   border: 1px solid var(--color-coral);
-  color: #ffffff;
+  color: var(--color-on-accent);
   box-shadow: 0 4px 12px rgba(240, 106, 74, 0.25);
 }
 
 .s03-warm__cta-btn.primary:hover {
-  background: #e05938;
+  background: var(--color-coral-dark);
 }
 
 .s03-warm__cta-btn.secondary {
@@ -233,7 +233,7 @@
 }
 
 .s03-warm__cta-btn.secondary:hover {
-  background: #eae4db;
+  background: var(--color-sand-active);
   border-color: var(--color-coral);
   color: var(--color-coral);
 }

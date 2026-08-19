@@ -129,7 +129,7 @@
   border-radius: var(--radius-sm);
   border: none;
   background: var(--color-coral);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 .s06__prompt-send:hover {
   background: var(--color-coral-dark);

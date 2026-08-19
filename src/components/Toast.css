@@ -5,7 +5,7 @@
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-on-accent);
   box-shadow: var(--elevation-hover);
   min-width: 280px;
   max-width: 420px;
@@ -34,5 +34,5 @@
   padding: 0 0 0 var(--space-2);
 }
 .toast__close:hover {
-  color: #fff;
+  color: var(--color-on-accent);
 }

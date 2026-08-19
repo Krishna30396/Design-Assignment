@@ -26,7 +26,7 @@
 }
 .s09__switch-btn.is-active {
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .s09__viewport-wrap {

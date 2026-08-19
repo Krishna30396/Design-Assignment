@@ -26,7 +26,11 @@ export default function Toast({ tone = "success", message, onUndo, onClose }) {
 
 function ToneIcon({ tone }) {
   const color =
-    tone === "error" ? "#c94a3b" : tone === "warning" ? "#b8802c" : "var(--color-coral)";
+    tone === "error"
+      ? "var(--color-error)"
+      : tone === "warning"
+        ? "var(--color-warning)"
+        : "var(--color-coral)";
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flex: "none" }}>
       <circle cx="8" cy="8" r="8" fill={color} />

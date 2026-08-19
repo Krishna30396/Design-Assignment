@@ -34,7 +34,7 @@
 }
 
 .ti.is-error .ti__field {
-  border-color: #c94a3b;
+  border-color: var(--color-error);
 }
 
 .ti.is-ai .ti__field {
@@ -47,7 +47,7 @@
   top: -9px;
   right: var(--space-3);
   background: var(--color-coral);
-  color: #fff;
+  color: var(--color-on-accent);
   border-radius: var(--radius-pill);
   padding: 1px var(--space-2);
   display: inline-flex;
@@ -56,6 +56,6 @@
 }
 
 .ti__error {
-  color: #c94a3b;
+  color: var(--color-error);
   margin-top: var(--space-2);
 }

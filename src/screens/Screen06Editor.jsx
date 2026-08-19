@@ -11,9 +11,9 @@ import "./Screen06Editor.css";
 
 /**
  * Screen 06 (Hybrid Editor) —
- * FigmaBottomBar is rendered OUTSIDE the EditorShell entirely so that
- * position:fixed works against the real viewport, not a transformed parent.
- * The bar stays perfectly centered on the full screen regardless of sidebar state.
+ * FigmaBottomBar portals itself into document.body (see FigmaBottomBar.jsx),
+ * so it stays perfectly centered on the real viewport regardless of the
+ * .stage zoom transform or whether the inspector panel is open.
  */
 export default function Screen06Editor({ template, brandName, onGoResponsive, onPublish }) {
   const [selectedId, setSelectedId] = useState("hero");
@@ -200,9 +200,6 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
         )}
       </EditorShell>
 
-      {/* BOTTOM BAR — rendered OUTSIDE EditorShell so position:fixed 
-          works against the real viewport, not any transformed ancestor.
-          This guarantees center alignment regardless of sidebar state. */}
       <FigmaBottomBar
         mode={tab}
         onModeChange={(newMode) => {
@@ -210,6 +207,8 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
           setInspectorCollapsed(false);
         }}
         onSendPrompt={handleSendPrompt}
+        activeTool={activeTool}
+        onToolChange={setActiveTool}
       />
     </>
   );

@@ -14,9 +14,9 @@ export default function TopBar({
           <span className="top-bar__mark t-label" style={{ letterSpacing: "0.02em", color: "var(--color-ink)", fontWeight: 600, fontSize: 14 }}>
             Arch.
           </span>
-          <span className="t-body" style={{ fontSize: 13, color: "#666" }}>Projects</span>
+          <span className="t-body" style={{ fontSize: 13, color: "var(--color-muted)" }}>Projects</span>
           <span className="t-body c-ink" style={{ fontSize: 13, fontWeight: 600 }}>Templates</span>
-          <span className="t-body" style={{ fontSize: 13, color: "#666" }}>Assets</span>
+          <span className="t-body" style={{ fontSize: 13, color: "var(--color-muted)" }}>Assets</span>
         </div>
         <span className="spacer" />
         <div className="row" style={{ gap: "var(--space-4)" }}>
@@ -30,7 +30,7 @@ export default function TopBar({
   return (
     <header className="top-bar">
       <div className="row" style={{ gap: "var(--space-3)" }}>
-        <span className="top-bar__mark t-label" style={{ letterSpacing: "0.02em", color: "#666" }}>
+        <span className="top-bar__mark t-label" style={{ letterSpacing: "0.02em", color: "var(--color-muted)" }}>
           Arch. Editor
         </span>
         <span className="top-bar__divider" />
@@ -57,7 +57,7 @@ export default function TopBar({
 
 function SearchIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ cursor: 'pointer' }}>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-muted)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ cursor: 'pointer' }}>
       <circle cx="11" cy="11" r="8" />
       <line x1="21" y1="21" x2="16.65" y2="16.65" />
     </svg>
@@ -66,7 +66,7 @@ function SearchIcon() {
 
 function UserIcon() {
   return (
-    <div style={{ width: 28, height: 28, borderRadius: 14, background: "#000", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", cursor: 'pointer' }}>
+    <div style={{ width: 28, height: 28, borderRadius: 14, background: "var(--color-ink)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--color-on-accent)", cursor: 'pointer' }}>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
         <circle cx="12" cy="7" r="4" />

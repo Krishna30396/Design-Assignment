@@ -170,6 +170,28 @@ export default function WebsiteSection({ def }) {
         </div>
       );
 
+    case "reviews":
+      return (
+        <div className="sitesec sitesec--reviews">
+          <h3 className="sitesec__title" style={{ fontSize: 22 }}>
+            {def.title}
+          </h3>
+          <div className="sitesec__review-row">
+            {def.items.map((r, idx) => (
+              <div className="sitesec__review-card" key={idx}>
+                <div className="sitesec__review-stars" aria-hidden="true">
+                  {"★".repeat(r.rating || 5)}
+                  {"☆".repeat(5 - (r.rating || 5))}
+                </div>
+                <p className="sitesec__review-quote">“{r.quote}”</p>
+                <div className="sitesec__review-author">{r.author}</div>
+                {r.role && <div className="sitesec__review-role">{r.role}</div>}
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+
     case "cta-band":
     case "newsletter":
     case "consult":

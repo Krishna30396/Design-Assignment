@@ -10,7 +10,7 @@
   justify-content: space-between;
   padding: 24px 32px 24px;
   box-sizing: border-box;
-  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-editorial);
   position: relative;
   overflow: hidden;
 }
@@ -37,7 +37,7 @@
   height: 34px;
   border-radius: 8px;
   background: var(--color-coral);
-  color: #ffffff;
+  color: var(--color-on-accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -86,7 +86,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid rgba(240, 106, 74, 0.25);
   color: var(--color-coral);
   padding: 5px 14px;
@@ -103,7 +103,7 @@
 
 /* Heading & Subtitle */
 .s01-warm__heading {
-  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-editorial);
   font-size: clamp(32px, 3.6vw, 44px);
   font-weight: 700;
   line-height: 1.18;
@@ -123,7 +123,7 @@
 /* Integrated Input Box with Generate & Refine */
 .s01-warm__input-box {
   width: 100%;
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: 16px;
   padding: 12px 14px 12px 18px;
@@ -140,7 +140,7 @@
 }
 
 .s01-warm__input-box.error {
-  border-color: #d9534f;
+  border-color: var(--color-error);
 }
 
 .s01-warm__textarea {
@@ -160,7 +160,7 @@
 }
 
 .s01-warm__textarea::placeholder {
-  color: #949494;
+  color: var(--color-muted);
 }
 
 /* Generate & Refine Button Group */
@@ -188,14 +188,14 @@
 }
 
 .s01-warm__refine-btn:hover {
-  background: #eae4db;
-  border-color: #d8d0c4;
+  background: var(--color-sand-active);
+  border-color: var(--color-line-active);
 }
 
 .s01-warm__generate-btn {
   background: var(--color-coral);
   border: 1px solid var(--color-coral);
-  color: #ffffff;
+  color: var(--color-on-accent);
   padding: 12px 20px;
   border-radius: 12px;
   font-family: inherit;
@@ -211,7 +211,7 @@
 }
 
 .s01-warm__generate-btn:hover {
-  background: #e05938;
+  background: var(--color-coral-dark);
   transform: translateY(-1px);
 }
 
@@ -225,7 +225,7 @@
 }
 
 .s01-warm__error-msg {
-  color: #c94a3b;
+  color: var(--color-error);
   font-size: 13px;
   margin-top: 8px;
   margin-bottom: 0;
@@ -249,7 +249,7 @@
 }
 
 .s01-warm__cat-pill {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: 20px;
   padding: 7px 16px;
@@ -274,7 +274,7 @@
 .s01-warm__cat-pill.active {
   border-color: var(--color-coral);
   background: var(--color-coral);
-  color: #ffffff;
+  color: var(--color-on-accent);
 }
 
 .s01-warm__cat-icon {
@@ -311,7 +311,7 @@
   height: 30px;
   border-radius: 50%;
   border: 1px solid var(--color-line);
-  background: #ffffff;
+  background: var(--color-surface);
   color: var(--color-muted);
   display: flex;
   align-items: center;

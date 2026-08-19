@@ -70,6 +70,17 @@ export const templateA = {
     },
     { id: "proof", kind: "proof", label: "Social proof", title: "Trusted by 40,000+ considered wardrobes", quote: "“The fit is unlike anything at this price.”", author: "Elle, Kinfolk" },
     {
+      id: "reviews",
+      kind: "reviews",
+      label: "Customer reviews",
+      title: "What customers say",
+      items: [
+        { author: "Jordan K.", role: "Verified buyer", quote: "The overcoat fits exactly like the size guide promised. Wearing it three times a week.", rating: 5 },
+        { author: "Sam R.", role: "Verified buyer", quote: "Fabric feels genuinely heavier and better than brands twice the price.", rating: 5 },
+        { author: "Priya D.", role: "Verified buyer", quote: "Ordered the crewneck, ended up buying two more colors within a month.", rating: 4 },
+      ],
+    },
+    {
       id: "editorial",
       kind: "editorial",
       label: "Editorial / Journal",
@@ -160,17 +171,18 @@ export const templateC = {
       title: "The Art of Slow Craftsmanship & Considered Living.",
       body: "An exploration into traditional ateliers, sustainable design philosophies, and architectural restoration across Europe.",
       cta: "Read Cover Story",
-      bgImage: "https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1200&auto=format&fit=crop",
+      bgImage: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1200&auto=format&fit=crop",
     },
+    { id: "sections-nav", kind: "nav-strip", label: "Section navigation", items: ["Design", "Architecture", "Craft", "Interviews", "Travel"] },
     {
       id: "featured-articles",
       kind: "editorial",
       label: "Featured Stories",
       title: "Curated Journal Features",
       items: [
-        { title: "Architecture Today: Restoring 18th Century Lofts", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=500&auto=format&fit=crop" },
-        { title: "Sustainable Sourcing & Raw Organic Fabrics", image: "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?q=80&w=500&auto=format&fit=crop" },
-        { title: "Inside Lisbon's Hand-Carved Ceramic Studios", image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=500&auto=format&fit=crop" },
+        { title: "Architecture Today: Restoring 18th Century Lofts", image: "https://images.unsplash.com/photo-1486718448742-163732cd1544?q=80&w=500&auto=format&fit=crop" },
+        { title: "Sustainable Sourcing & Raw Organic Fabrics", image: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=500&auto=format&fit=crop" },
+        { title: "Inside Lisbon's Hand-Carved Ceramic Studios", image: "https://images.unsplash.com/photo-1565193566173-7a0af771d71a?q=80&w=500&auto=format&fit=crop" },
       ],
     },
     {
@@ -180,7 +192,29 @@ export const templateC = {
       eyebrow: "OUR PHILOSOPHY",
       title: "Substance over trend. Quality that outlasts time.",
       body: "We document the stories of artisans and creators who prioritize longevity, integrity, and quiet elegance.",
-      image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=800&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=800&auto=format&fit=crop",
+    },
+    {
+      id: "most-read",
+      kind: "editorial",
+      label: "Most Read",
+      title: "Most Read This Month",
+      items: [
+        { title: "The Return of Analog Publishing", image: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?q=80&w=500&auto=format&fit=crop" },
+        { title: "Inside a Master Bookbinder's Workshop", image: "https://images.unsplash.com/photo-1524578271613-d550eacf6090?q=80&w=500&auto=format&fit=crop" },
+        { title: "Why Slow Design Still Matters", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=500&auto=format&fit=crop" },
+      ],
+    },
+    {
+      id: "reviews",
+      kind: "reviews",
+      label: "Reader Reviews",
+      title: "What readers say",
+      items: [
+        { author: "Priya N.", role: "Subscriber since 2019", quote: "Every issue rewards a second read. Best-looking trade journal on my coffee table.", rating: 5 },
+        { author: "Marcus T.", role: "Architect, Studio Twelve", quote: "The restoration pieces are researched like nothing else in print right now.", rating: 5 },
+        { author: "Elena R.", role: "Ceramicist", quote: "Finally a publication that treats craft with the seriousness it deserves.", rating: 5 },
+      ],
     },
     {
       id: "proof",

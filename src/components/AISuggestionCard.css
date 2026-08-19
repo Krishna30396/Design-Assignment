@@ -57,7 +57,7 @@
 
 .ai-card__accept {
   background: var(--color-coral);
-  color: #fff;
+  color: var(--color-on-accent);
   border: none;
   border-radius: var(--radius-sm);
   padding: 6px var(--space-3);

@@ -153,13 +153,14 @@ export default function Screen05FirstDraft({ template, brandName, onContinueToEd
       )}
     </EditorShell>
 
-      {/* Bottom bar OUTSIDE EditorShell so position:fixed centers on real viewport */}
       <FigmaBottomBar
         mode={mode}
         onModeChange={(m) => {
           setMode(m);
           onContinueToEditor();
         }}
+        activeTool={activeTool}
+        onToolChange={handleToolChange}
       />
     </>
   );

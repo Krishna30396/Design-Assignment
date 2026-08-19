@@ -40,7 +40,7 @@
   top: calc(var(--space-4) * -1 / 2 - 2px);
   right: var(--space-4);
   background: var(--color-coral);
-  color: #fff;
+  color: var(--color-on-accent);
   padding: 3px var(--space-2);
   border-radius: var(--radius-pill);
 }

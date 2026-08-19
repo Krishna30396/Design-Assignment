@@ -25,6 +25,17 @@
   --color-scrim: rgba(32, 37, 43, 0.14); /* modal dim: spec says 12–16% */
   --color-ink-08: rgba(32, 37, 43, 0.08);
   --color-ink-04: rgba(32, 37, 43, 0.04);
+  --color-canvas-scrim: rgba(250, 247, 242, 0.5); /* light modal dim over canvas */
+  --color-on-accent: #ffffff; /* text/icons on coral, ink, or other filled surfaces */
+  --color-sand-active: #eae4db; /* pressed/hover state for sand surfaces */
+  --color-line-active: #d8d0c4; /* border to pair with --color-sand-active */
+
+  /* --- Status (non-brand semantics: error / warning / success) ----- */
+  --color-error: #c94a3b;
+  --color-warning: #b8802c;
+  --color-success: #10b981;
+  --color-success-dark: #047857;
+  --color-success-tint: rgba(16, 185, 129, 0.12);
 
   /* --- Spacing ----------------------------------------------------- */
   --space-1: 4px; /* icon/text micro gap */

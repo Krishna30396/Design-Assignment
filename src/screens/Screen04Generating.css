@@ -16,13 +16,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(250, 247, 242, 0.5);
+  background: var(--color-canvas-scrim);
   pointer-events: none;
 }
 
 .s04__modal-card {
   width: 560px;
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: 16px;
   box-shadow: 0 20px 60px rgba(32, 37, 43, 0.12), 0 0 0 1px rgba(240, 106, 74, 0.08);
@@ -88,11 +88,11 @@
 
 .s04__dot--done {
   background: var(--color-coral);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .s04__dot--active {
-  background: #fff;
+  background: var(--color-surface);
   border: 2px solid var(--color-coral);
   padding: 2px;
 }
@@ -111,7 +111,7 @@
 }
 
 .s04__dot--pending {
-  background: #fff;
+  background: var(--color-surface);
   border: 2px solid var(--color-line);
 }
 
@@ -164,7 +164,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 .s04__inspector-header {
