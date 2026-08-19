@@ -57,3 +57,24 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Hide scrollbars across text areas and scrollable elements */
+textarea,
+div,
+section,
+aside,
+main {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+textarea::-webkit-scrollbar,
+div::-webkit-scrollbar,
+section::-webkit-scrollbar,
+aside::-webkit-scrollbar,
+main::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
+}
+

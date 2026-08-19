@@ -22,6 +22,7 @@
 
 .editor-shell__canvas-pad {
   padding: var(--canvas-pad);
+  padding-bottom: 72px;
   min-height: 100%;
 }
 

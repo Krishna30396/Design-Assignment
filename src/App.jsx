@@ -15,6 +15,7 @@ export default function App() {
   const [route, setRoute] = useState("intro");
   const [phase, setPhase] = useState("in"); // "in" | "out"
   const [templateKey, setTemplateKey] = useState("templateA");
+  const [history, setHistory] = useState([]);
   const pendingRoute = useRef(null);
   const swapTimer = useRef(null);
 
@@ -23,7 +24,23 @@ export default function App() {
 
   const goto = (next) => {
     if (next === route) return;
+    setHistory((prev) => [...prev, route]);
     pendingRoute.current = next;
+    setPhase("out");
+    clearTimeout(swapTimer.current);
+    swapTimer.current = setTimeout(() => {
+      setRoute(pendingRoute.current);
+      pendingRoute.current = null;
+      setPhase("in");
+    }, 150);
+  };
+
+  const goBack = () => {
+    if (history.length === 0) return;
+    const prevRoute = history[history.length - 1];
+    setHistory((prev) => prev.slice(0, -1));
+    
+    pendingRoute.current = prevRoute;
     setPhase("out");
     clearTimeout(swapTimer.current);
     swapTimer.current = setTimeout(() => {
@@ -35,6 +52,33 @@ export default function App() {
 
   return (
     <div className="app-root">
+      {history.length > 0 && (
+        <button 
+          onClick={goBack}
+          style={{
+            position: 'absolute',
+            top: 12,
+            left: 16,
+            zIndex: 9999,
+            background: 'transparent',
+            border: 'none',
+            width: 32,
+            height: 32,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer',
+            color: '#64748b'
+          }}
+          onMouseEnter={(e) => { e.currentTarget.style.color = '#0f172a'; e.currentTarget.style.background = '#f1f5f9'; e.currentTarget.style.borderRadius = '8px'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.color = '#64748b'; e.currentTarget.style.background = 'transparent'; }}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+      )}
       <div className="stage-wrap" ref={wrapRef}>
         <div className="stage" style={{ transform: `scale(${scale})` }}>
           <div className={`stage__screen stage__screen--${phase}`}>

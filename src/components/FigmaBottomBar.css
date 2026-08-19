@@ -1,141 +1,127 @@
-.figma-bar {
-  position: absolute;
+/* FigmaBottomBar — Claude-style unified chat + toggle bar
+   Fixed to viewport bottom center, unaffected by sidebar open/close */
+
+.figma-sticky-bar {
+  position: fixed;
   bottom: 24px;
-  left: 50%;
+  left: 50vw;
   transform: translateX(-50%);
+  z-index: 1000;
+  user-select: none;
+  transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  width: auto;
+  max-width: 680px;
+  min-width: 480px;
+}
+
+.figma-sticky-bar__inner {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 6px 14px;
-  background: var(--color-ink);
+  gap: 8px;
+  background: #1e1e22;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 6px 6px 6px 16px;
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(16px);
   color: #ffffff;
-  border-radius: var(--radius-pill);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
-  z-index: 100;
-  backdrop-filter: blur(12px);
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.figma-bar__tools {
+/* Chat Input Area — takes up most of the bar width */
+.figma-bar__chat-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.figma-bar__chat-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+.figma-bar__chat-input::placeholder {
+  color: #6b6b73;
+}
+
+/* Send Button */
+.figma-bar__send-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 4px;
-}
-
-.figma-bar__btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
+  justify-content: center;
+  background: var(--color-coral);
   border: none;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.7);
-  display: grid;
-  place-items: center;
+  border-radius: 10px;
+  color: #ffffff;
+  cursor: pointer;
   transition: all 180ms ease;
 }
-.figma-bar__btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-}
-.figma-bar__btn.is-active {
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+
+.figma-bar__send-btn:hover:not(:disabled) {
+  background: #e05938;
+  box-shadow: 0 2px 10px rgba(240, 106, 74, 0.35);
 }
 
+.figma-bar__send-btn:disabled {
+  background: rgba(255, 255, 255, 0.08);
+  color: #555;
+  cursor: not-allowed;
+}
+
+/* Divider between send and toggle */
 .figma-bar__divider {
   width: 1px;
-  height: 20px;
-  background: rgba(255, 255, 255, 0.15);
+  height: 24px;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
 }
 
-.figma-bar__mode-pill {
+/* Design / AI Toggle — far right end */
+.figma-bar__mode-toggle {
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
   padding: 3px;
-  border-radius: 20px;
+  border-radius: 10px;
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .figma-bar__mode-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   height: 28px;
   padding: 0 12px;
-  border-radius: 16px;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 12px;
-  font-weight: 500;
+  color: #7a7a82;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 180ms ease;
+  white-space: nowrap;
 }
+
 .figma-bar__mode-btn:hover {
-  color: #ffffff;
+  color: #d0d0d0;
 }
+
 .figma-bar__mode-btn.is-active {
   background: var(--color-coral);
   color: #ffffff;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(240, 106, 74, 0.35);
-}
-
-.figma-bar__zoom {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.8);
-}
-.figma-bar__zoom-btn {
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 14px;
-  cursor: pointer;
-  padding: 0 4px;
-}
-.figma-bar__zoom-btn:hover {
-  color: #ffffff;
-}
-.figma-bar__zoom-val {
-  min-width: 36px;
-  text-align: center;
-  font-size: 11px;
-}
-
-.figma-bar__actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.figma-bar__action-btn {
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 6px;
-  border: none;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-size: 12px;
-  cursor: pointer;
-}
-.figma-bar__action-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.figma-bar__pub-btn {
-  height: 28px;
-  padding: 0 14px;
-  border-radius: 14px;
-  border: none;
-  background: var(--color-coral);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
   box-shadow: 0 2px 8px rgba(240, 106, 74, 0.3);
-}
-.figma-bar__pub-btn:hover {
-  background: var(--color-coral-dark);
 }

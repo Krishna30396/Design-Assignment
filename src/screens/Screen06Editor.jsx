@@ -1,6 +1,5 @@
 import { useState } from "react";
 import EditorShell from "../components/shell/EditorShell.jsx";
-import InspectorTabs from "../components/InspectorTabs.jsx";
 import FigmaManualInspector from "../components/FigmaManualInspector.jsx";
 import AIChatInspector from "../components/AIChatInspector.jsx";
 import FigmaBottomBar from "../components/FigmaBottomBar.jsx";
@@ -11,23 +10,80 @@ import Toast from "../components/Toast.jsx";
 import "./Screen06Editor.css";
 
 /**
- * Screens 06 (Hybrid Editor) + 07 (Manual Edit) — spec explicitly calls
- * these the same shell with only the inspector context changing.
- * Toggle between Figma-style Manual Design Panel and Conversational AI Chat.
+ * Screen 06 (Hybrid Editor) —
+ * FigmaBottomBar is rendered OUTSIDE the EditorShell entirely so that
+ * position:fixed works against the real viewport, not a transformed parent.
+ * The bar stays perfectly centered on the full screen regardless of sidebar state.
  */
 export default function Screen06Editor({ template, brandName, onGoResponsive, onPublish }) {
   const [selectedId, setSelectedId] = useState("hero");
-  const [tab, setTab] = useState("manual"); // "manual" | "ai"
+  const [tab, setTab] = useState("ai"); // "manual" | "ai"
   const [zoom, setZoom] = useState(100);
   const [activeTool, setActiveTool] = useState("select");
   const [review, setReview] = useState(null);
   const [conflict, setConflict] = useState(null);
   const [toast, setToast] = useState(null);
+  
+  // Right tab panel starts collapsed
+  const [inspectorCollapsed, setInspectorCollapsed] = useState(true);
+
+  const [chatMessages, setChatMessages] = useState([
+    {
+      id: "m1",
+      sender: "ai",
+      text: "Hello! I'm Arch, your AI Design Partner. I've analyzed your brand vision and generated your first draft.",
+      time: "12:45 PM",
+    },
+    {
+      id: "m2",
+      sender: "ai",
+      text: "Here are some quick AI suggestions to refine your site:",
+      time: "12:45 PM",
+      chips: [
+        "Make hero darker",
+        "Increase product spacing",
+        "Change brand colors to warm terracotta",
+        "Add testimonial section",
+      ],
+    },
+  ]);
+  const [isAiTyping, setIsAiTyping] = useState(false);
 
   const selected = template.sections.find((s) => s.id === selectedId);
 
-  const handleApplyPrompt = (promptText) => {
-    setToast(`Arch applied: "${promptText}"`);
+  const handleSendPrompt = (promptText) => {
+    if (!promptText.trim()) return;
+    setInspectorCollapsed(false);
+    setTab("ai");
+
+    const userMsg = {
+      id: `u-${Date.now()}`,
+      sender: "user",
+      text: promptText,
+      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    };
+
+    setChatMessages((prev) => [...prev, userMsg]);
+    setIsAiTyping(true);
+    setToast(`Processing: "${promptText}"`);
+
+    setTimeout(() => {
+      setIsAiTyping(false);
+      const aiResponse = {
+        id: `ai-${Date.now()}`,
+        sender: "ai",
+        text: `Got it! I've updated ${brandName || "your site"} based on "${promptText}". Live changes applied to canvas.`,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        actionPill: "Changes Applied Live",
+        chips: [
+          "Undo last change",
+          "Try warmer accent color",
+          "Add FAQ section",
+        ],
+      };
+      setChatMessages((prev) => [...prev, aiResponse]);
+      setToast(`Applied AI command: "${promptText}"`);
+    }, 900);
   };
 
   const handleApplyModal = (applied) => {
@@ -43,102 +99,118 @@ export default function Screen06Editor({ template, brandName, onGoResponsive, on
   };
 
   return (
-    <EditorShell
-      projectName={brandName}
-      railActive="sections"
-      canvas={
-        <div style={{ position: "relative", width: "100%", height: "100%" }}>
-          <WebsitePreview
-            template={template}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            onAI={(id) => {
-              setSelectedId(id);
-              setTab("ai");
+    <>
+      <EditorShell
+        projectName={brandName}
+        railActive="sections"
+        inspectorCollapsed={inspectorCollapsed}
+        onToggleInspector={() => setInspectorCollapsed(!inspectorCollapsed)}
+        canvas={
+          <div
+            style={{
+              position: "relative",
+              width: "100%",
+              height: "100%",
+              cursor: activeTool === "frame" ? "crosshair" : activeTool === "text" ? "text" : "default",
             }}
+          >
+            <div
+              style={{
+                transform: `scale(${zoom / 100})`,
+                transformOrigin: "top center",
+                transition: "transform 180ms ease",
+                width: "100%",
+                height: "100%",
+              }}
+            >
+              <WebsitePreview
+                template={template}
+                selectedId={selectedId}
+                onSelect={setSelectedId}
+                onAI={(id) => {
+                  setSelectedId(id);
+                  setInspectorCollapsed(false);
+                  setTab("ai");
+                }}
+              />
+            </div>
+          </div>
+        }
+        onPreview={onGoResponsive}
+        onPublish={onPublish}
+        inspector={
+          <div className="s06__inspector">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', borderBottom: '1px solid var(--color-line)' }}>
+              <span className="t-small c-ink" style={{ fontWeight: 600 }}>
+                {tab === "manual" ? "Manual Inspector" : "AI Assistant & History"}
+              </span>
+              <button
+                onClick={() => setInspectorCollapsed(true)}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-muted)', display: 'flex', alignItems: 'center', gap: 4 }}
+              >
+                <span className="t-small">Close panel</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            {tab === "manual" ? (
+              <FigmaManualInspector
+                selectedSection={selected}
+                onUpdateSection={() => setToast("Updated design layer")}
+              />
+            ) : (
+              <AIChatInspector
+                messages={chatMessages}
+                isTyping={isAiTyping}
+                onSendPrompt={handleSendPrompt}
+              />
+            )}
+          </div>
+        }
+      >
+        {review && (
+          <ChangeReviewModal
+            request={review.request}
+            changes={review.changes}
+            onCancel={() => setReview(null)}
+            onApply={handleApplyModal}
           />
-          {/* Figma-style Bottom Action Toolbar */}
-          <FigmaBottomBar
-            mode={tab}
-            onModeChange={setTab}
-            zoom={zoom}
-            onZoomChange={setZoom}
-            activeTool={activeTool}
-            onToolChange={setActiveTool}
-            onUndo={() => setToast("Undo last edit")}
-            onRedo={() => setToast("Redo last edit")}
-            onPreview={onGoResponsive}
-            onPublish={onPublish}
+        )}
+        {conflict && (
+          <ConflictModal
+            userVersion={conflict.userVersion}
+            aiVersion={conflict.aiVersion}
+            onCancel={() => setConflict(null)}
+            onKeepMine={() => {
+              setConflict(null);
+              setToast("Kept your manual version");
+            }}
+            onUseAI={() => {
+              setConflict(null);
+              setToast("Applied AI suggested version");
+            }}
+            onReviewChanges={() => setConflict(null)}
           />
-        </div>
-      }
-      onPreview={onGoResponsive}
-      onPublish={onPublish}
-      inspector={
-        <div className="s06__inspector">
-          <InspectorTabs active={tab} onChange={setTab} />
+        )}
+        {toast && (
+          <div className="s06__toast-host">
+            <Toast message={toast} onUndo={() => setToast(null)} onClose={() => setToast(null)} />
+          </div>
+        )}
+      </EditorShell>
 
-          {tab === "manual" ? (
-            <FigmaManualInspector
-              selectedSection={selected}
-              onUpdateSection={() => setManualDirty(true)}
-            />
-          ) : (
-            <AIChatInspector
-              projectName={brandName}
-              onApplyPrompt={handleApplyPrompt}
-            />
-          )}
-        </div>
-      }
-    >
-      {review && (
-        <ChangeReviewModal
-          request={review.request}
-          changes={review.changes}
-          onCancel={() => setReview(null)}
-          onApply={handleApplyModal}
-        />
-      )}
-      {conflict && (
-        <ConflictModal
-          userVersion={conflict.userVersion}
-          aiVersion={conflict.aiVersion}
-          onCancel={() => setConflict(null)}
-          onKeepMine={() => {
-            setConflict(null);
-            setToast("Kept your manual version");
-          }}
-          onUseAI={() => {
-            setConflict(null);
-            setToast("Applied AI suggested version");
-          }}
-          onReviewChanges={() => setConflict(null)}
-        />
-      )}
-      {toast && (
-        <div className="s06__toast-host">
-          <Toast message={toast} onUndo={() => setToast(null)} onClose={() => setToast(null)} />
-        </div>
-      )}
-    </EditorShell>
-  );
-}
-
-function SendIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-      <path d="M2 7.5L13 2.5L8 13.5L6.5 8.5L2 7.5Z" stroke="white" strokeWidth="1.3" strokeLinejoin="round" />
-      <path d="M6.5 8.5L13 2.5" stroke="white" strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function Group({ title, children }) {
-  return (
-    <div className="s06__group">
-      <span className="t-label c-muted">{title}</span>
-      <div className="s06__group-body">{children}</div>
-    </div>
+      {/* BOTTOM BAR — rendered OUTSIDE EditorShell so position:fixed 
+          works against the real viewport, not any transformed ancestor.
+          This guarantees center alignment regardless of sidebar state. */}
+      <FigmaBottomBar
+        mode={tab}
+        onModeChange={(newMode) => {
+          setTab(newMode);
+          setInspectorCollapsed(false);
+        }}
+        onSendPrompt={handleSendPrompt}
+      />
+    </>
   );
 }

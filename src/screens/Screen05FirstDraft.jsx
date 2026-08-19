@@ -1,5 +1,6 @@
 import { useState } from "react";
 import EditorShell from "../components/shell/EditorShell.jsx";
+import FigmaBottomBar from "../components/FigmaBottomBar.jsx";
 import WebsitePreview from "../site/WebsitePreview.jsx";
 import ChangeReviewModal from "../components/ChangeReviewModal.jsx";
 import Toast from "../components/Toast.jsx";
@@ -15,11 +16,14 @@ const CHIPS = ["More premium", "Less crowded", "More product-focused", "More pla
 
 /** Screen 05 — First Draft + Design Rationale (spec §05) */
 export default function Screen05FirstDraft({ template, brandName, onContinueToEditor, onGoResponsive, onPublish }) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const [highlightId, setHighlightId] = useState(null);
   const [scrollTo, setScrollTo] = useState(null);
   const [review, setReview] = useState(null);
   const [toast, setToast] = useState(null);
+  const [zoom, setZoom] = useState(100);
+  const [mode, setMode] = useState("manual");
+  const [activeTool, setActiveTool] = useState("select");
 
   const requestChange = (chip) => {
     setReview({
@@ -31,17 +35,42 @@ export default function Screen05FirstDraft({ template, brandName, onContinueToEd
     });
   };
 
+  const handleToolChange = (tool) => {
+    setActiveTool(tool);
+    setToast(`Tool switched to: ${tool.toUpperCase()}`);
+  };
+
   return (
+    <>
     <EditorShell
       projectName={brandName}
       railActive="sections"
       canvas={
-        <WebsitePreview
-          template={template}
-          interactive={false}
-          highlightId={highlightId}
-          scrollToId={scrollTo}
-        />
+        <div
+          style={{
+            position: "relative",
+            width: "100%",
+            height: "100%",
+            cursor: activeTool === "frame" ? "crosshair" : activeTool === "text" ? "text" : "default",
+          }}
+        >
+          <div
+            style={{
+              transform: `scale(${zoom / 100})`,
+              transformOrigin: "top center",
+              transition: "transform 180ms ease",
+              width: "100%",
+              height: "100%",
+            }}
+          >
+            <WebsitePreview
+              template={template}
+              interactive={false}
+              highlightId={highlightId}
+              scrollToId={scrollTo}
+            />
+          </div>
+        </div>
       }
       inspectorCollapsed={collapsed}
       onToggleInspector={() => setCollapsed((c) => !c)}
@@ -123,5 +152,15 @@ export default function Screen05FirstDraft({ template, brandName, onContinueToEd
         </div>
       )}
     </EditorShell>
+
+      {/* Bottom bar OUTSIDE EditorShell so position:fixed centers on real viewport */}
+      <FigmaBottomBar
+        mode={mode}
+        onModeChange={(m) => {
+          setMode(m);
+          onContinueToEditor();
+        }}
+      />
+    </>
   );
 }
