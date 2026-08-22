@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./Screen01Introduction.css";
+
+const TEXTAREA_MAX_HEIGHT = 100;
 
 /**
  * Screen 01 — Warm Studio Landing & Onboarding
@@ -10,8 +12,20 @@ import "./Screen01Introduction.css";
 export default function Screen01Introduction({ onContinue }) {
   const [text, setText] = useState("");
   const [touched, setTouched] = useState(false);
+  const textareaRef = useRef(null);
 
   const canContinue = text.trim().length >= 4;
+
+  // Auto-grow with the wrapped text instead of clipping it — normal document
+  // flow, so the row's top stays put and this pushes its bottom (and
+  // whatever follows) downward, capped at TEXTAREA_MAX_HEIGHT before it
+  // scrolls internally.
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, TEXTAREA_MAX_HEIGHT)}px`;
+  }, [text]);
 
   const handleGenerate = () => {
     if (!canContinue) {
@@ -63,10 +77,14 @@ export default function Screen01Introduction({ onContinue }) {
           Describe your business in a sentence. We'll generate a complete, ready-to-launch website.
         </p>
 
-        {/* Input box (textarea + Refine) with Generate outside it, same line */}
+        {/* Input box (textarea + Refine) with Generate outside it, same line.
+            Normal document flow: the row's top stays put and the textarea
+            grows downward as text wraps, capped at TEXTAREA_MAX_HEIGHT
+            before it scrolls internally. */}
         <div className="s01-warm__input-row">
           <div className={`s01-warm__input-box ${touched && !canContinue ? "error" : ""}`}>
             <textarea
+              ref={textareaRef}
               className="s01-warm__textarea"
               rows="1"
               value={text}

@@ -27,17 +27,24 @@ export default function Screen04Generating({ brandName = "Lumina Botanica", onCo
   const [confirmCancel, setConfirmCancel] = useState(false);
 
   useEffect(() => {
+    let completeTimer;
     const t = setInterval(() => {
       setProgress((p) => {
         const next = Math.min(100, p + 5);
         if (next >= 100) {
           clearInterval(t);
-          setTimeout(onComplete, 500);
+          completeTimer = setTimeout(onComplete, 500);
         }
         return next;
       });
     }, 400);
-    return () => clearInterval(t);
+    // Clearing `t` alone left `completeTimer` free to fire after unmount
+    // (e.g. the user backs out right as progress hits 100%), yanking them
+    // forward into firstDraft from whatever screen they'd already moved to.
+    return () => {
+      clearInterval(t);
+      clearTimeout(completeTimer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

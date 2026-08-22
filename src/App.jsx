@@ -28,7 +28,11 @@ export default function App() {
   const brandName = template.name.split(" — ")[0];
 
   const goto = (next) => {
-    if (next === route) return;
+    // Guards against a transition already in flight — without this, a second
+    // goto/goBack fired inside the 150ms fade overwrites `pendingRoute` and
+    // clears `swapTimer`, so the first click's destination is silently
+    // dropped (feels like "the first back-press did nothing").
+    if (next === route || phase === "out") return;
     setHistory((prev) => [...prev, route]);
     pendingRoute.current = next;
     setPhase("out");
@@ -46,7 +50,7 @@ export default function App() {
   };
 
   const goBack = () => {
-    if (history.length === 0) return;
+    if (history.length === 0 || phase === "out") return;
     const prevRoute = history[history.length - 1];
     setHistory((prev) => prev.slice(0, -1));
     
@@ -122,6 +126,7 @@ export default function App() {
                   if (d && d.key) {
                     if (d.key === "editorial") setTemplateKey("templateA");
                     else if (d.key === "warm") setTemplateKey("templateB");
+                    else if (d.key === "product") setTemplateKey("templateD");
                     else setTemplateKey("templateC");
                   }
                   goto("generating");

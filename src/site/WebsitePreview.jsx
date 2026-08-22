@@ -54,6 +54,8 @@ export default function WebsitePreview({
         "--brand-sale": template.brand.sale || template.brand.accent,
         "--brand-success": template.brand.success || template.brand.accent,
         "--brand-border": template.brand.border || template.brand.accentSoft,
+        "--brand-bg-accent": template.brand.bgAccent || template.brand.ink,
+        "--brand-focus-ring": template.brand.focusRing || template.brand.accent,
         transform: scale !== 1 ? `scale(${scale})` : undefined,
         transformOrigin: "top center",
       }}
